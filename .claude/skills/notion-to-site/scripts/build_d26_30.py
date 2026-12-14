@@ -1,7 +1,7 @@
 """더인 교육 26·28·29·30일차 빌드 (2026-12-14). 노션에 25·27일차 페이지는 없다.
 - 노션 커넥터가 이미지를 notion-file-block:// 참조로만 주므로, 사진은 get_file_content(5MB 이하)와
   로그인한 브라우저(5MB 초과)로 받아 <원문 폴더>/<tag>/rawNN.bin 에 두고 make_images.py를 돌린다.
-- 제3자 연락처·임시 서버 주소가 적힌 줄은 공개 사이트에 올리지 않는다(prep에서 패턴으로 뺀다).
+- 28일차 강사님 이메일 줄, 30일차 임시 서버 주소 줄, 26일차 캡처의 이름은 2026-12-14 사용자 지시로 원문 그대로 올린다.
 실행: NOTION_W=<원문 폴더>/ python build_d26_30.py [d26 d28 ...]"""
 import sys, re, json
 sys.path.insert(0, '.')
@@ -10,15 +10,13 @@ import build_generic as G
 import notion2site as N
 S = B.S
 
-LINK = re.compile(r'\[((?:(?!\]\().)+?)\]\((https?://[^)\s]+)\)')
+LINK = re.compile(r'\[((?:(?!\]\().)+?)\]\(((?:https?://|mailto:)[^)\s]+)\)')
 
 def prep_raw(tag):
     path = B.W + f'{tag}_raw.txt'
     s = open(path, encoding='utf-8').read()
     # 노션이 파일 이름을 자동 링크로 만든 것은 글자만 남긴다.
     s = s.replace('[Display.py](http://Display.py)', 'Display.py')
-    s = re.sub(r'^강사님 Email .*\n', '', s, flags=re.M)
-    s = re.sub(r'^.*trycloudflare\.com.*\n', '', s, flags=re.M)
     # 28일차 첫 번째 Q의 답은 첫 빈 줄까지다(그 뒤 줄은 일반 필기).
     key = '공정이 진행되었을 수도 있다.\n\n<p />\n'
     if key in s and key + '\n<p />' not in s: s = s.replace(key, key + '\n<p />\n')
@@ -35,7 +33,7 @@ C26 = [
  "슬라이드 — 함수 정의(def): 코드의 재사용과 모듈화",
  "슬라이드 — 모듈 Import: NumPy와 Pandas",
  "슬라이드 — np.reshape(): 차원 변경",
- "Slack 학습방 — 텍스트 코드조각으로 코드 공유하기 (다른 사람 이름은 흐리게 처리)",
+ "Slack 학습방 — 텍스트 코드조각으로 코드 공유하기",
  "슬라이드 — 클래스 불균형이 학습에 미치는 영향 (역빈도 가중치)",
  "예제 10 — 웨이퍼 맵 회전·뒤집기 증강",
  "슬라이드 — Pandas·pkl 단원의 학습 목표",
@@ -131,10 +129,10 @@ PAGES = {
    H3=[], INS=[], first='들어가며 (프로젝트)', drop=('<b>들어가며 (프로젝트)</b>',),
    desc='더인 교육 26일차: 웨이퍼 결함 분류 프로젝트 안내, 함수와 모듈, NumPy·Pandas·pkl, 데이터 증강, KNN·SVM·혼동 행렬·Random Forest'),
  'd28': dict(pid='thein-day28', title='더인 교육 28일차', side='28일차', date='2026-12-10', cap=C28,
-   H2=["Yield", "전체적인 Yield flow가 어떻게 되는지", "Yield 관점에서의 defect이란?", "Target Yield and Process",
+   H2=["Purpose of MI", "Yield", "전체적인 Yield flow가 어떻게 되는지", "Yield 관점에서의 defect이란?", "Target Yield and Process",
        "PCB에 대한 얘기", "점심 이후", "Risk Management", "Inspection"],
    H3=["인싸이트", "Inspector - Bright/Dark Field", "Inspection process", "Gauge R&R"],
-   INS=[], first='Purpose of MI', drop=('<b>들어가며</b>', '<b>Purpose of MI</b>'),
+   INS=[], first='들어가며', drop=('<b>들어가며</b>',),
    cm={"001c69f5a2a4": ["이 부분 이해 못하긴 했어"], "001c1686af35": ["이런거 선뜻 설명을 못한다 내가."]},
    desc='더인 교육 28일차: MI와 COPQ, Yield와 Defect, Target Yield, Wafer map, Edge Placement Error·EUV 확률 결함, SEM, Inspection, Gauge R&R'),
  'd29': dict(pid='thein-day29', title='더인 교육 29일차', side='29일차', date='2026-12-11', cap=C29,

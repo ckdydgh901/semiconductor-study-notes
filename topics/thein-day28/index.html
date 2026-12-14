@@ -39,13 +39,20 @@
 
       <div class="toc-box">
         <b>목차</b>
-        <p><a href="#s1">Purpose of MI</a> · <a href="#s2">Yield</a> · <a href="#s3">전체적인 Yield flow가 어떻게 되는지</a> · <a href="#s4">Yield 관점에서의 defect이란?</a> · <a href="#s5">Target Yield and Process</a> · <a href="#s6">PCB에 대한 얘기</a> · <a href="#s7">점심 이후</a> · <a href="#s8">Risk Management</a> · <a href="#s9">Inspection</a></p>
+        <p><a href="#s1">들어가며</a> · <a href="#s2">Purpose of MI</a> · <a href="#s3">Yield</a> · <a href="#s4">전체적인 Yield flow가 어떻게 되는지</a> · <a href="#s5">Yield 관점에서의 defect이란?</a> · <a href="#s6">Target Yield and Process</a> · <a href="#s7">PCB에 대한 얘기</a> · <a href="#s8">점심 이후</a> · <a href="#s9">Risk Management</a> · <a href="#s10">Inspection</a></p>
         <p class="meta small">[사용자 노트 필기] 표시 = 사용자가 노션에 직접 정리한 원본 노트(내용·말투·감상은 원문 그대로). [질문 노트] = 사용자의 질문과 답. [댓글] = 사용자가 노션에 남긴 댓글. 회색 캡션은 이미지 설명.</p>
       </div>
     </header>
 
     <section>
-      <h2 id="s1">1. Purpose of MI</h2>
+      <h2 id="s1">1. 들어가며</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>강사님 Email <a href="mailto:hmpark@ssu.ac.kr" target="_blank" rel="noopener">hmpark@ssu.ac.kr</a></p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s2">2. Purpose of MI</h2>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- COPQ (Cost of Poor Qaulity)</p>
         <p>- Etch 하고 난 다음 Cleaning을 하고 나서 20nm라는 값을 목적으로 한다는 것은 ACI CD를 타겟하는 것이고 그걸 위해서 ADI CD를 정하는 것이다. 그리고 그 사이 생기는 차이를 Etch skew, Etch Bias라고 한다.</p>
@@ -58,7 +65,7 @@
     </section>
 
     <section>
-      <h2 id="s2">2. Yield</h2>
+      <h2 id="s3">3. Yield</h2>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>(1) Unit Step Yield (Fab, EDS, Assembly, Test, Reliabiltiy)</p>
         <p>- Fab Yield는 Fab에서 Fab in, Fab out 을 할 때 살아남은 chip들을 말한다.</p>
@@ -75,7 +82,7 @@
     </section>
 
     <section>
-      <h2 id="s3">3. 전체적인 Yield flow가 어떻게 되는지</h2>
+      <h2 id="s4">4. 전체적인 Yield flow가 어떻게 되는지</h2>
       <figure><img src="images/fig02.jpg" width="1400" height="1050" alt="교재 — Yield의 단계별 구분과 Cumulative Yield" loading="lazy"><figcaption>교재 — Yield의 단계별 구분과 Cumulative Yield (출처: 사용자 노션 캡처)</figcaption></figure>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>5pg</p>
@@ -83,15 +90,15 @@
     </section>
 
     <section>
-      <h2 id="s4">4. Yield 관점에서의 defect이란?</h2>
+      <h2 id="s5">5. Yield 관점에서의 defect이란?</h2>
       <figure><img src="images/fig03.jpg" width="1400" height="1050" alt="교재 — Defect in Semiconductor (Parametric · Systematic · Hard Defect)" loading="lazy"><figcaption>교재 — Defect in Semiconductor (Parametric · Systematic · Hard Defect) (출처: 사용자 노션 캡처)</figcaption></figure>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- Yield 관점에서의 Defect은 조금 더 넓은 범위인 듯 함</p>
         <p>- ref) CMP에서는 Hard defect만 defect이라고 했다면</p>
         <p>(1) Parametric Defect</p>
-        <p>- MOS Transistor를 만들었어, 그러면 vT나 IDS가 어떻게 되는가? 이런걸 따지는 것이다.</p>
+        <p>- MOS Transistor를 만들었어, 그러면 vT나 I<sub>DS</sub>가 어떻게 되는가? 이런걸 따지는 것이다.</p>
         <p>- Soft Defect을 따지는 것이다.</p>
-        <p class="sub">→ Soft defect이란 우리가 원하는 L 길이인 20mm 보다 짧음녀 VT가 커지고, IDS가 작아지지. 그렇지만 이렇다고 해서 성능이 저하될 수는 있지만 chip이 죽는 것은 아니다.</p>
+        <p class="sub">→ Soft defect이란 우리가 원하는 L 길이인 20mm 보다 짧음녀 VT가 커지고, I<sub>DS</sub>가 작아지지. 그렇지만 이렇다고 해서 성능이 저하될 수는 있지만 chip이 죽는 것은 아니다.</p>
         <p>(2) Systematic Defect</p>
         <p>- STI가 제대로 안됐을 때나 A/R가 큰 Contact에 문제가 생기고 Contact이 뚫리지 않을 수도 있고 이러면 hard성 defect이 되는 것이다. 그것보다 약한 수준에서는 soft fail이 야기될 수 있다.</p>
         <p>- Metal과 Metal이 제대로 CMP가 안되서 붙는다던지 등등 module 자체에 문제가 생기는 것이다.</p>
@@ -103,7 +110,7 @@
     </section>
 
     <section>
-      <h2 id="s5">5. Target Yield and Process</h2>
+      <h2 id="s6">6. Target Yield and Process</h2>
       <figure><img src="images/fig04.jpg" width="1400" height="1050" alt="교재 — Target Yield and Process (공정 정밀도와 정확도)" loading="lazy"><figcaption>교재 — Target Yield and Process (공정 정밀도와 정확도) (출처: 사용자 노션 캡처)</figcaption></figure>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- Wafer 투입 기준은 Yield가 된다. 목표가 5개인데 Yield가 50%이면 10개를 집어넣는다.</p>
@@ -179,12 +186,12 @@
     </section>
 
     <section>
-      <h2 id="s6">6. PCB에 대한 얘기</h2>
+      <h2 id="s7">7. PCB에 대한 얘기</h2>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- 반도체 만드는 process와 PCB 제작 프로세스가 비슷하다.</p>
         <p>- Epoxy가 초록색, 회색 이런 것이다. 거기다가 Cu Foil를 압축해서 붙인다.</p>
         <p>- 그 다음 Exposure를 하는 것이고, PCB 설계한대로 Etching 진행하는데, Wet etch를 진행하게 된다.</p>
-        <p class="sub">– PCB 기판이 wet etch를 할 수 있는 이유는 um 단위로 디자인을 하기 때문이다.</p>
+        <p class="sub">– PCB 기판이 wet etch를 할 수 있는 이유는 μm 단위로 디자인을 하기 때문이다.</p>
         <p>- 그 다음에 에폭시를 붙이게 된다. 그리고 나서 Laser를 가지고 hole을 뚫어서 밑에 있는 Cu hoil의 metal 라인들에 연결하게 된다. 그 다음에 Cu로 도금을 하게 된다.</p>
         <p>- 그리고 나서 Cu Foil을 계속해서 붙이고, 17~18개를 붙이게 되는 것이다. 실제로는 1개처럼 보였지만 아니라는 것이다.</p>
         <p>- 그리고 나서 최종적으로 PCB 기판은 잘라내서 만드는 것이다.</p>
@@ -200,9 +207,9 @@
     </section>
 
     <section>
-      <h2 id="s7">7. 점심 이후</h2>
+      <h2 id="s8">8. 점심 이후</h2>
 
-      <h3 id="s7-1">인싸이트</h3>
+      <h3 id="s8-1">인싸이트</h3>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>이런 사람들이 성공하더라.</p>
         <p>&lt;TED Grit></p>
@@ -273,10 +280,10 @@
       <figure><img src="images/fig15.png" width="652" height="300" alt="그림 — SE(비탄성 산란)와 BSE(탄성 산란)" loading="lazy"><figcaption>그림 — SE(비탄성 산란)와 BSE(탄성 산란) (출처: 사용자 노션 캡처)</figcaption></figure>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- Elastic scattering은 탄성 충돌로 운동량이 보전이 되는 것이다.</p>
-        <p class="sub">– P=m1v1+m2v2</p>
-        <p class="sub">– KE = 1/2m1v1</p>
+        <p class="sub">– P=m₁v₁+m₂v₂</p>
+        <p class="sub">– KE = 1/2m₁v₁</p>
         <p>- 비탄성 충돌은 운동량이 보전이 되지 않는 것이다.</p>
-        <p class="sub">– 플라즈마 생성될 때 E-가 Ar을 때려서 e-와 Ar+ 분리되는 것도 비탄성 충돌이다.</p>
+        <p class="sub">– 플라즈마 생성될 때 e<sup>−</sup>가 Ar을 때려서 e<sup>−</sup>와 Ar<sup>+</sup> 분리되는 것도 비탄성 충돌이다.</p>
         <p>- Auger electron은 Ion implantation 때 활용한다.</p>
         <p>- TEM은 시편을 뚫고 나간 전자를 활용한다.</p>
       </div>
@@ -311,7 +318,7 @@
     </section>
 
     <section>
-      <h2 id="s8">8. Risk Management</h2>
+      <h2 id="s9">9. Risk Management</h2>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- 내가 계획을 세웠을 때 그 일을 진행하지 못할 수도 할 수도 있는 상황이 Risk 인 것이다. Material를 시킬 때도 그게 언제까지 올 수 있게 잘 관리하는지가 프로젝트를 성공적으로 완성시키는 데 영향을 주는 중요한 factor이다.</p>
         <p>이제부터는 Inspection에 대해서 배우자. 지금까지는 Meterology 였다.</p>
@@ -320,7 +327,7 @@
     </section>
 
     <section>
-      <h2 id="s9">9. Inspection</h2>
+      <h2 id="s10">10. Inspection</h2>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- 그렇다면 Inspection이 많아지면 무조건 좋은 것인가?</p>
         <p>- 검사도 결국 하나의 step이고, step이 많아질 수록 defect이 생길 확률이 높아진다.</p>
@@ -329,20 +336,20 @@
         <p>- 그래서 이런식으로 particle을 검출하는 것은 hard particle을 검출하는 것이다.</p>
       </div>
 
-      <h3 id="s9-1">Inspector - Bright/Dark Field</h3>
+      <h3 id="s10-1">Inspector - Bright/Dark Field</h3>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- 밝은 것은 기본적으로 빛이 가해지고 산란되어 약해지는 부분을 파악하는 것이고, 어두운 것은 빛이 가해지는걸 중앙부에서 막고 가장자리에 빛을 가하는 메커니즘이다. 그래서 defect이 있는 부분만 밝게 빛나게 된다.</p>
         <p>- 기본적인 세팅이 밝은가, 어두운가에 대한 얘기이다.</p>
       </div>
 
-      <h3 id="s9-2">Inspection process</h3>
+      <h3 id="s10-2">Inspection process</h3>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- photo-etch-clean하고 검사를 하고 review 진행한다.</p>
         <p class="sub">– 실제로 검사하는 것보다 Review 하는 장비가 많다. So. 이게 다 COPQ</p>
         <p class="sub">– 이런 걸 Vision 검사로 하고, 이러한 수고를 줄일 때 AI가 활용될 여지가 있는 것이다.</p>
       </div>
 
-      <h3 id="s9-3">Gauge R&amp;R</h3>
+      <h3 id="s10-3">Gauge R&amp;R</h3>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- 실험실에서와 비슷하게 반복성과 재현성이 중요하다.</p>
       </div>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>더인 교육 30일차</title>
+<meta name="description" content="더인 교육 30일차: CNN의 Conv·ReLU·Pool 구조, PyTorch 모듈, WaferCNN, Flatten과 역전파, Git과 GitHub">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-topic="thein-day30">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="영역"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">30일차</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+
+    <header class="cover">
+      <h1>더인 교육 30일차</h1>
+      <p class="meta">날짜: 2026-12-15 · 종류: 교육</p>
+      <p class="meta">원본: 사용자 노션 필기 (더인 교육 30일차)</p>
+
+      <div class="toc-box">
+        <b>목차</b>
+        <p><a href="#s1">들어가며</a> · <a href="#s2">CNN 구조와 레이어</a> · <a href="#s3">Flatten과 역전파</a> · <a href="#s4">점심 이후</a> · <a href="#s5">기타 (강사님이 제안한 내용)</a></p>
+        <p class="meta small">[사용자 노트 필기] 표시 = 사용자가 노션에 직접 정리한 원본 노트(내용·말투·감상은 원문 그대로). [질문 노트] = 사용자의 질문과 답. [댓글] = 사용자가 노션에 남긴 댓글. 회색 캡션은 이미지 설명.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2 id="s1">1. 들어가며</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Wafermap 데이터를 기반으로 만든 프로그램 - 강사님이 3시간 정도 걸려서 완성했다고 함</p>
+        <p>- 4강과 6강은 수업시간에 다루지 않을 내용. 5강은 수업시간에 다룰 예정</p>
+        <p>- 오후에 AI 프로그램 만들어볼 예정</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s2">2. CNN 구조와 레이어</h2>
+      <figure><img src="images/fig01.png" width="1405" height="783" alt="슬라이드 — 이 단원에서 배울 내용 (CNN)" loading="lazy"><figcaption>슬라이드 — 이 단원에서 배울 내용 (CNN) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- CNN은 이론적으로 이해하기 보다는, 실험적으로 거꾸로 역으로 가는 것이다.</p>
+        <p>- 핵심 레이어 학습 4개는 알고 있어야 한다!</p>
+      </div>
+      <figure><img src="images/fig02.png" width="1402" height="789" alt="슬라이드 — 특징 추출의 계층적 구조" loading="lazy"><figcaption>슬라이드 — 특징 추출의 계층적 구조 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 특징을 잡아내는 것이다. 다만 이론이 이렇게 되어있는 것이지 선으로 되어 있어도 알아내기가 어렵다.</p>
+        <p>- 추론은 학습이 진행하는데, 정답은 누가 하는가? 정답은 아직까지 사람이 판단하는 것이다.</p>
+        <p>- 지금은 정답 라벨링을 하고 학습 시키기 위해 준비를 하는 시간들이 필요한 것인데, 어느순간부터는 스스로 학습을 하는 단계가 올 것이다.</p>
+      </div>
+      <figure><img src="images/fig03.png" width="1054" height="543" alt="웹 프로그램 화면 — 클래스별 점수" loading="lazy"><figcaption>웹 프로그램 화면 — 클래스별 점수 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 클래스별 점수라는건 1channel에서 각 확률에 대해서 알려주고 있는 것이고, 2Channel에서도 각 확률을 알려주는 것이다.</p>
+      </div>
+      <figure><img src="images/fig04.png" width="1408" height="795" alt="슬라이드 — Conv → ReLU → Pool 반복 구조" loading="lazy"><figcaption>슬라이드 — Conv → ReLU → Pool 반복 구조 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이 세 과정에서 지속해서 반복되는 과정이며, 여기에서 이 과정 자체가 몇 번 반복될 수 있다고 하셨다.</p>
+      </div>
+      <figure><img src="images/fig05.png" width="1407" height="792" alt="슬라이드 — 주요 PyTorch 모듈" loading="lazy"><figcaption>슬라이드 — 주요 PyTorch 모듈 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 필터는 주로 3x3을 많이 넣고, padding은 주로 1을 넣는다고 한다. 채널은 흑백 이미지이기 때문에 1이라고 넣으면 된다.</p>
+      </div>
+      <figure><img src="images/fig06.jpg" width="1400" height="1066" alt="웹 프로그램 화면 — Grad-CAM 비교 (1ch · 2ch)" loading="lazy"><figcaption>웹 프로그램 화면 — Grad-CAM 비교 (1ch · 2ch) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 1 Channel 쪽을 보면 Scratch를 많이 못맞추고 있다. 그래서 2 Channel이 보면 10개 정도 더 맞추는 것이라고 한다.</p>
+        <p>- 2 Channel을 보면 분리해서 학습을 시킨 것이고, 그렇다고 해서 맞추는 확률이 높은 건 아닌데 Scratch 쪽에서는 잘 맞췄다는 의미이다.</p>
+        <p>- 모델을 15개 정도 학습시켜서 40분 정도 걸렸다고 한다.</p>
+      </div>
+      <figure><img src="images/fig07.png" width="1408" height="787" alt="슬라이드 — WaferCNN 클래스 구현" loading="lazy"><figcaption>슬라이드 — WaferCNN 클래스 구현 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Conv → Relu → Maxpool이 2 layer 반복되었다고 함.</p>
+        <p>- Padding이 1이기 때문에 사이즈가 변함은 없다.</p>
+        <p>- MaxPool을 두번 했으니까 사이즈가 두 번 줄어서 28*28 → 14*14 → 7*7</p>
+      </div>
+      <figure><img src="images/fig08.png" width="708" height="353" alt="그림 — CNN의 전체 구조 (Feature Extraction · Classification)" loading="lazy"><figcaption>그림 — CNN의 전체 구조 (Feature Extraction · Classification) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig09.png" width="1390" height="496" alt="그림 — Max Pooling (2×2, Stride 2)" loading="lazy"><figcaption>그림 — Max Pooling (2×2, Stride 2) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이런식으로 뽑아내는게 Pooling 방법이다.</p>
+        <p>- Pooling을 해야 과적합을 방지할 수 있다고 한다. 왜냐하면 정보를 너무 다 주면 학습하지 않고 암기한 것을 기반으로 맞추려고 하기 때문이다.</p>
+        <p>- 알아가야 할 정도는 “nn.MaxPool2d” 를 사용한다는 것이고 nn은 neural network를 의미한다.</p>
+        <p>- Max Pooling은 근 범위에서 가장 큰 값을 뽑아내는 것이다.</p>
+      </div>
+      <figure><img src="images/fig10.png" width="1053" height="594" alt="슬라이드 — 연산량 감소 효과" loading="lazy"><figcaption>슬라이드 — 연산량 감소 효과 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 결국에 Maxpooling을 사용하면 처리해야하는 데이터 개수도 줄어들고, 정확도가 좋아지는 신기한 방법</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s3">3. Flatten과 역전파</h2>
+      <figure><img src="images/fig11.png" width="1051" height="594" alt="슬라이드 — Flatten 단독 실행 예시" loading="lazy"><figcaption>슬라이드 — Flatten 단독 실행 예시 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig12.png" width="1177" height="873" alt="AI 대화 캡처 — Flatten이 하는 일" loading="lazy"><figcaption>AI 대화 캡처 — Flatten이 하는 일 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig13.png" width="1057" height="594" alt="슬라이드 — 역전파(Backpropagation)" loading="lazy"><figcaption>슬라이드 — 역전파(Backpropagation) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig14.png" width="1141" height="966" alt="AI 대화 캡처 — 역전파를 하는 이유" loading="lazy"><figcaption>AI 대화 캡처 — 역전파를 하는 이유 (출처: 사용자 노션 캡처)</figcaption></figure>
+    </section>
+
+    <section>
+      <h2 id="s4">4. 점심 이후</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Git과 Github는 다르다.</p>
+        <p>- Github는 공개하는 용도이다.</p>
+        <p>Git 다운 받기</p>
+      </div>
+      <figure><img src="images/fig15.png" width="985" height="594" alt="Git 설치 페이지 (Windows)" loading="lazy"><figcaption>Git 설치 페이지 (Windows) (출처: 사용자 노션 캡처)</figcaption></figure>
+    </section>
+
+    <section>
+      <h2 id="s5">5. 기타 (강사님이 제안한 내용)</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>(1) PPT 발표 이전에 시연 영상</p>
+        <p>(2) 웹 만들기 할 때 Fast Api와 React 사용?</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>필기는 사용자가 노션에 정리한 원문 그대로이며, 이미지는 교재·강의 슬라이드·판서 촬영본입니다.</p>
+      <p><span id="updatedAt"></span> · <a id="notionLink" href="#" target="_blank" rel="noopener" hidden>Notion 원본 보기</a> · <a href="../../index.html">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

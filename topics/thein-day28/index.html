@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>더인 교육 28일차</title>
+<meta name="description" content="더인 교육 28일차: MI와 COPQ, Yield와 Defect, Target Yield, Wafer map, Edge Placement Error·EUV 확률 결함, SEM, Inspection, Gauge R&R">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-topic="thein-day28">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="영역"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">28일차</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+
+    <header class="cover">
+      <h1>더인 교육 28일차</h1>
+      <p class="meta">날짜: 2026-12-10 · 종류: 교육</p>
+      <p class="meta">원본: 사용자 노션 필기 (더인 교육 28일차)</p>
+
+      <div class="toc-box">
+        <b>목차</b>
+        <p><a href="#s1">Purpose of MI</a> · <a href="#s2">Yield</a> · <a href="#s3">전체적인 Yield flow가 어떻게 되는지</a> · <a href="#s4">Yield 관점에서의 defect이란?</a> · <a href="#s5">Target Yield and Process</a> · <a href="#s6">PCB에 대한 얘기</a> · <a href="#s7">점심 이후</a> · <a href="#s8">Risk Management</a> · <a href="#s9">Inspection</a></p>
+        <p class="meta small">[사용자 노트 필기] 표시 = 사용자가 노션에 직접 정리한 원본 노트(내용·말투·감상은 원문 그대로). [질문 노트] = 사용자의 질문과 답. [댓글] = 사용자가 노션에 남긴 댓글. 회색 캡션은 이미지 설명.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2 id="s1">1. Purpose of MI</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- COPQ (Cost of Poor Qaulity)</p>
+        <p>- Etch 하고 난 다음 Cleaning을 하고 나서 20nm라는 값을 목적으로 한다는 것은 ACI CD를 타겟하는 것이고 그걸 위해서 ADI CD를 정하는 것이다. 그리고 그 사이 생기는 차이를 Etch skew, Etch Bias라고 한다.</p>
+      </div>
+      <figure><img src="images/fig01.png" width="735" height="355" alt="손그림 — ADI CD와 ACI CD의 차이 (Etch Bias)" loading="lazy"><figcaption>손그림 — ADI CD와 ACI CD의 차이 (Etch Bias) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 실제로 Etch를 한 다음에 값이 달라지기 때문에 이러한 개념이 있는 것이다.</p>
+        <p>- 이러한 점 때문에 quality가 떨어지기 때문에 이렇게 CD를 모니터링 해야하는 것이다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s2">2. Yield</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>(1) Unit Step Yield (Fab, EDS, Assembly, Test, Reliabiltiy)</p>
+        <p>- Fab Yield는 Fab에서 Fab in, Fab out 을 할 때 살아남은 chip들을 말한다.</p>
+        <p>- EDS(Electrical Die Sorting)는 칩이 가져야 할 특성을 Test 하는 개념이다.</p>
+        <p>- Assembly Yield는 wafer를 슬라이싱하고, lead frame에 붙이고 molding하고 최종적으로 칩을 만들어낸다.</p>
+        <p>- Test Yield는 최종적으로 패키지 상태에서 speed가 어떻게 되는지, power가 어떻게 되는지 확인한다.</p>
+        <p>- Reliability Yield/Monitoring 는 신뢰성이고, 신뢰성은 반도체 특성을 보장하는 기간을 말한다. 그 기간은 10년 정도라고 말함. Process 개발을 해서 자격을 얻는다는 것을 Qualification ‘Qual’ 을 받았다라고 한다.</p>
+        <p class="sub">– R&amp;D → Mass Production 으로 가면 Line에서 다시 Qualification을 받아야 한다.</p>
+        <p class="sub">– 보통 Test는 Hard한 조건에서 진행하니까 그 chip은 죽는 것이니까 모든 Chip을 test를 할 수 없고 모니터링 하게 된다(?)</p>
+        <p>(2) Cumulative Yield</p>
+        <p>- Cumulative Yield는 개별 step yield를 곱해서는 나오는 최종적인 수율은 말한다.</p>
+        <p>4pg</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s3">3. 전체적인 Yield flow가 어떻게 되는지</h2>
+      <figure><img src="images/fig02.jpg" width="1400" height="1050" alt="교재 — Yield의 단계별 구분과 Cumulative Yield" loading="lazy"><figcaption>교재 — Yield의 단계별 구분과 Cumulative Yield (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>5pg</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s4">4. Yield 관점에서의 defect이란?</h2>
+      <figure><img src="images/fig03.jpg" width="1400" height="1050" alt="교재 — Defect in Semiconductor (Parametric · Systematic · Hard Defect)" loading="lazy"><figcaption>교재 — Defect in Semiconductor (Parametric · Systematic · Hard Defect) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Yield 관점에서의 Defect은 조금 더 넓은 범위인 듯 함</p>
+        <p>- ref) CMP에서는 Hard defect만 defect이라고 했다면</p>
+        <p>(1) Parametric Defect</p>
+        <p>- MOS Transistor를 만들었어, 그러면 vT나 IDS가 어떻게 되는가? 이런걸 따지는 것이다.</p>
+        <p>- Soft Defect을 따지는 것이다.</p>
+        <p class="sub">→ Soft defect이란 우리가 원하는 L 길이인 20mm 보다 짧음녀 VT가 커지고, IDS가 작아지지. 그렇지만 이렇다고 해서 성능이 저하될 수는 있지만 chip이 죽는 것은 아니다.</p>
+        <p>(2) Systematic Defect</p>
+        <p>- STI가 제대로 안됐을 때나 A/R가 큰 Contact에 문제가 생기고 Contact이 뚫리지 않을 수도 있고 이러면 hard성 defect이 되는 것이다. 그것보다 약한 수준에서는 soft fail이 야기될 수 있다.</p>
+        <p>- Metal과 Metal이 제대로 CMP가 안되서 붙는다던지 등등 module 자체에 문제가 생기는 것이다.</p>
+        <p class="sub">ex) Contact Not Open, Cu not filling</p>
+        <p>(3) Hard Defect (=Random defect)</p>
+        <p>- 공정 중에서 Random particle에 의해 생기는 결함을 말한다.</p>
+        <p>- <span class="mark-yel"><u>이전에는 주로 Random defect만 문제라고 했다면 그 전에 Parametric, Systematic Defect 들도 모두 Defect에 해당하는 구나! 를 배워가자</u></span></p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s5">5. Target Yield and Process</h2>
+      <figure><img src="images/fig04.jpg" width="1400" height="1050" alt="교재 — Target Yield and Process (공정 정밀도와 정확도)" loading="lazy"><figcaption>교재 — Target Yield and Process (공정 정밀도와 정확도) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Wafer 투입 기준은 Yield가 된다. 목표가 5개인데 Yield가 50%이면 10개를 집어넣는다.</p>
+        <p>- 마냥 Wafer를 많이 넣는 것은 장비 capa 관점에서 한계가 있을 수 있고, Wafer를 그냥 많이 넣어버렸는데 Target이 잘 잡혀 생산이 많이 되면 재고가 남아버리는 것이다.</p>
+      </div>
+      <figure><img src="images/fig05.png" width="894" height="625" alt="손그림 — 시간에 따른 Yield 변화 (파란색: 올라간 지점, 빨간색: 떨어진 지점)" loading="lazy"><figcaption>손그림 — 시간에 따른 Yield 변화 (파란색: 올라간 지점, 빨간색: 떨어진 지점) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. 수율이 다 올라가는 경우는 어떤 경우에 올라갈 수 있는가? (파란색 부분)</p>
+        <p>A.</p>
+        <p>- 장비를 Cleaning하거나 점검하고 난 직후 일 수도 있다.</p>
+        <p>- 실제 라인에서 장비의 performance는 다 똑같지가 않다. 그래서 장비의 performance가 좋은 것들만 거쳐서 공정이 진행되었을 수도 있다.</p>
+      </div>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 여기에서 Commonality를 찾는 것이다. 다른 애들과 비슷하지 않은 애들을 찾아서 조치를 해야한다.</p>
+        <p>- 현재 그래프에서는 장비를 점검하고 조치하면서 점점 좋아지고 Target improvement가 진행되고 있는 것이다. 위에서 Process Precision을 얘기하는 것이다.</p>
+      </div>
+      <figure><img src="images/fig06.png" width="444" height="237" alt="손그림 — 분포가 좁아지는 모습 (Process Precision)" loading="lazy"><figcaption>손그림 — 분포가 좁아지는 모습 (Process Precision) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 양산 엔지니어가 해야하는 일, 그리고 이해해야 하는 상황인 것이다.</p>
+        <p><b>7,8pg</b></p>
+        <p>- Wafer Map 분석을 통해서 Wafer의 문제 지점을 표시해주고 있는 것이다.</p>
+        <p>- 그림에서 검은색 부분이 Fail이 일어나고 있는 경우이다.</p>
+        <p>- Wafer map에서 이런식으로 Wafer의 어디가 문제인지 확연하게 드러나는 것은 문제를 찾기가 더 쉽다.</p>
+        <p><b>9pg</b></p>
+        <p>- Edge의 수율을 올리기 위해서 많은 노력들을 한다. 이걸 Edge Engineering 이라고 한다.</p>
+        <p>- Center 쪽에서 수율이 잘 나오는 것이 확장되는 식일텐데 Edge 쪽에서는 또 다른 수율 향상을 위한 노력이 필요하다.</p>
+        <p><b>10pg</b></p>
+        <p>- Etch rate을 보면 Edge 쪽에서 변화가 일어나고 있다.</p>
+      </div>
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. 그렇다면 A, B, C 중에 어디가 더 좋을까?</p>
+        <p>(사진추가)</p>
+        <p>A.</p>
+        <p>- 이러한 식각 속도 차이나, 포토 공정에서의 PR 두께나 여러가지 균일도 문제에 의해서 저항 식에 반비례하는 면적 값이 작아져 저항이 커질 수 있다.</p>
+        <p>- 이상적인 경우에는 B처럼 flat한 상황이 좋겠지.</p>
+        <p>- 그렇지만 현실적으로는 들어올 때 균일도가 같지 않기 때문에 Edge 부분의 Etch rate을 키우거나 줄여야 할 수 있다는 얘기이다.</p>
+      </div>
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. Edge가 Center보다 contact 저항이 높다. 원인이 무엇인가?</p>
+      <figure><img src="images/fig07.png" width="777" height="408" alt="손그림 — Wafer Center와 Edge의 Contact 형상과 저항 식" loading="lazy"><figcaption>손그림 — Wafer Center와 Edge의 Contact 형상과 저항 식 (출처: 사용자 노션 캡처)</figcaption></figure>
+        <p>A.</p>
+        <p>- Center하고 Edge가 높이가 달라질 수 있다. 왜? CMP가 고르게 안되어서. 그러면 Polymer etch가 되면서 경사가 지게 되고, 그러면서 Contact 되는 부분의 면적이 작아질 수 있다.</p>
+      </div>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>11pg</p>
+        <p>- photo 공정에서 Edge bead가 생기거나 뒷면까지 overflow 되면 뒷면을 타고 내려올 수 있다. → Back Acetone이나 Thinner로 녹여버릴 수도 있을 것이다.</p>
+        <p class="sub">– EEW(Edge Exposure Wrapes)에 대한 얘기도 잠깐 하시고 넘어갔음</p>
+        <p>- Deposition을 하고 나서 화학적인 gas니까 뒷면에도 증착이 될 수 있고, 그걸 지워버리는 과정에서 뒷면에서 다시 타고 올라오는? 상황이 생길 수 있고 그래서</p>
+        <p>12pg</p>
+      </div>
+      <figure><img src="images/fig08.png" width="738" height="618" alt="손그림 — 시간에 따른 Yield 곡선과 더 빠른 수율 향상" loading="lazy"><figcaption>손그림 — 시간에 따른 Yield 곡선과 더 빠른 수율 향상 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- parametric defect은 transistor가 정상적인 거동을 해야할 것 아니야? 여기에서 performance가 확보가 되면 yield가 올라가게 시작한다.</p>
+        <p>- Yield가 contact이 잘 뚫리고 metal에서 bridge가 없이 잘 연결되기 시작하는게 systematic 적으로 잘 해결이 되고, 랜덤한 결함들이 해결되기 시작할 때 수율이 확 오르게 된다.</p>
+        <p>- 그래서 이제 랜덤 defect을 제거해야하는 상황이 되고, 그 계획을 수립하고 진행하게 되면 언젠가부터는 포화 상태가 된다. 그러면 언젠가부터는 안정적인 process가 되고 누가 해도 어느정도의 수율을 확보하게 된다.</p>
+        <p class="sub">– 이런 상황이 되면 사람들이 점차 해당 공정에서 관심도가 줄어들고 그에 따라 Yield가 줄어들 수 있다.</p>
+        <p>- 그리고 전체적으로 원하는 경향성은 더 빨리 수율이 오르길 바라는 것이다.</p>
+        <p>14pg</p>
+      </div>
+      <figure><img src="images/fig09.jpg" width="1400" height="1050" alt="강의 화면 — Sample Wafer Map (Composite Map)" loading="lazy"><figcaption>강의 화면 — Sample Wafer Map (Composite Map) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 한매를 테스트 하고 괜찮으면 빼고 다른 것 넣고. Good, bad를 표시한다.</p>
+        <p>- 각 싸이트에 있는 정보를 합치면 Composite Map 이라고 한다.</p>
+        <p>- 그림에서 보는건 755매를 평균해서 그 결과를 나타냈다는 것이다. 그러면 이걸 보고 왜 다른 부분보다 수율이 낮다 왜 그럴까? 가장자리는 왜 다른 곳부터 수율이 낮을지 어느정도는 알지만 어떠한 이유에 때문에 그럴까?</p>
+      </div>
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. 왜 Center가 수율이 낮을까?</p>
+        <p>A.</p>
+        <p>- PR을 center에 dispense하고 원심력에 의해 쫙 도핑을 하잖아? 그리고 Develop도 center에서 dispense하고 잠깐 머물렀다가 뿌린다. 이런 것들이 미세한 시간 차이지만 최종적인 수율에 영향을 줄 수도 있다.</p>
+        <p>- 그런게 연계가 되면 contact의 사이즈가 달라질 수 있고 그게 전체적인 수율 문제로 이어질 수 있다.</p>
+        <p>- <span class="mark-red">장비 상에서도 개별 아이템들이 공정 process에 어떻게 영향을 주는지 잘 모르지만, 이걸 데이터로부터 체계적으로 찾아내면 그러한 관계들을 찾아나갈 수 있을 것이다.</span></p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s6">6. PCB에 대한 얘기</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 반도체 만드는 process와 PCB 제작 프로세스가 비슷하다.</p>
+        <p>- Epoxy가 초록색, 회색 이런 것이다. 거기다가 Cu Foil를 압축해서 붙인다.</p>
+        <p>- 그 다음 Exposure를 하는 것이고, PCB 설계한대로 Etching 진행하는데, Wet etch를 진행하게 된다.</p>
+        <p class="sub">– PCB 기판이 wet etch를 할 수 있는 이유는 um 단위로 디자인을 하기 때문이다.</p>
+        <p>- 그 다음에 에폭시를 붙이게 된다. 그리고 나서 Laser를 가지고 hole을 뚫어서 밑에 있는 Cu hoil의 metal 라인들에 연결하게 된다. 그 다음에 Cu로 도금을 하게 된다.</p>
+        <p>- 그리고 나서 Cu Foil을 계속해서 붙이고, 17~18개를 붙이게 되는 것이다. 실제로는 1개처럼 보였지만 아니라는 것이다.</p>
+        <p>- 그리고 나서 최종적으로 PCB 기판은 잘라내서 만드는 것이다.</p>
+        <p>- KCC 에서 테크니컬 조언을 하러 갔다고 하시는데, 결국에 이 PCB 기판도 각 layer마다 수율 분포가 어떻게 되는지 그걸 composite Map으로 그리면 어떻게 되는지</p>
+        <p>15pg~</p>
+        <p>- 각 chip 사이즈별로 결함이 미치는 영향의 차이가 존재</p>
+        <p>- chip 사이즈가 작으면 결함에 의해 죽는 chip의 퍼센티지가 줄어든다.</p>
+        <p>- 어떤 회사 간의 수율을 비교할 때는 회사 마다 칩 사이즈가 다르기 때문에 단정할 수는 없다.</p>
+        <p>- 따라서 Chip 사이즈가 커지면 그만큼 수율을 확보하기가 어려운 것이다.</p>
+        <p>23pg</p>
+        <p>- Defect Density를 얘기하는건 곧 chip의 사이즈 별로 defect이 주는 영향이 다르기 때문에 Size 별로 구분해서 파악해야한다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s7">7. 점심 이후</h2>
+
+      <h3 id="s7-1">인싸이트</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>이런 사람들이 성공하더라.</p>
+        <p>&lt;TED Grit></p>
+        <p><a href="https://www.youtube.com/watch?v=H14bBuluwB8" target="_blank" rel="noopener">Grit: The Power of Passion and Perseverance | Angela Lee Duckworth | TED</a></p>
+        <p>- 머리가 좋은 사람들이 하는 역할이 있겠지만, 사람들이 말하는 성공과 가깝지는 않을 수도 있을 것이다. 꽤나 위로가 되는 말..</p>
+        <p>강사님이 주위를 보셨을 때</p>
+        <p>(1) Positive</p>
+        <p>- 똑같은 일이 주어져도, 상황을 마주해도 어떤식으로 바라보는지에 따라 천차만별이더라.</p>
+        <p>(2) Active</p>
+        <p>- 사고에서 그치는 것이 아니라, 실행으로 옮길 수 있어야 한다.</p>
+        <p>- 당장에 학점에 있어서도 나 왜 A0야? 하면서 따질 수 있는 사람. 적극적인 사람이 되어라!</p>
+        <p>24~26pg</p>
+        <p>Yield Model - Poisson</p>
+        <p>- 확률 변수 함수</p>
+        <p>- 양산 기술의 Y팀에 가서 일한다면 이런 얘기들을 들을 수 있을 것이다.</p>
+        <p>- 반복해서 얘기하지만 Defect density는 크기를 고려해서 대화하자는 얘기</p>
+        <p>27pg</p>
+        <p>- ArFi → EUV로 바뀌면서 해결해야하는 문제 양상이 달라짐</p>
+        <p>- 이제는 광량이 부족해졌다.</p>
+        <p class="sub">– 그래서 확률적인 결함(Stochastic Defects)이 일어남</p>
+      </div>
+      <figure><img src="images/fig10.png" width="636" height="675" alt="손그림 — Line Edge Roughness(LER)와 Line Width Roughness(LWR)" loading="lazy"><figcaption>손그림 — Line Edge Roughness(LER)와 Line Width Roughness(LWR) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 실제로는 특정 회색 부분을 잡아서 평균을 내고 20.3nm 의 CD를 갖는다! 라고 하는데, EUV로 넘어오면서 과연 저기 부분이 전체를 대표할 수 있는가? 라는 의문이 생겼다는 것이다.</p>
+        <p>- 그렇다면 이 10개의 화살표가 있다고 생각하면 10 point로 해당 transistor의 performance를 얘기할 수 있는가?</p>
+        <p>28~29pg</p>
+        <p>- Edge Placement Error를 y축 설명할 때 언급하셨음</p>
+        <p>- 랜덤한 error이다.</p>
+        <p>- 애초에 빛을 더 오래 쏴줄 수 있다면 이런 확률적인 결함의 확률을 낮춰줄 수는 있겠지만, 장비 비용이나 Throughput 측면에서 좋지 않다는 것이다.</p>
+        <p>30pg</p>
+      </div>
+      <figure><img src="images/fig11.jpg" width="1400" height="1050" alt="교재 — Edge Placement Error의 구성" loading="lazy"><figcaption>교재 — Edge Placement Error의 구성 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig12.jpg" width="1400" height="1050" alt="교재 — Edge Placement Error 설명" loading="lazy"><figcaption>교재 — Edge Placement Error 설명 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Edge Placement Error 라는건 결국 우리가 세팅한 대로만 나오지 않는다는 의미이다.</p>
+        <p>- Overlay는 alignment를 측정하는 것이다. 그래서 측정하고 정렬하는데 오류가 생길 수 있다.</p>
+        <p>- 그리고 노드가 발전함에 따라 사이즈가 작아지면 그 영향이 크리티컬 해진다는 의미이다.</p>
+        <p>33pg</p>
+        <p>- Ion implantation은 Intrinsic → Extrinsic 이고, 확산에 비해서 장점은 농도를 전류를 통해 조절하고, 이온 세기를 조절해서 깊이를 조절한다.</p>
+        <p class="sub">→ 얘네는 2D Matrix에 대한 얘기이다. 그래서 3D(FinFET, GAA)에는 안돼서 Plasma Doping으로 바뀌게 되는것이다.</p>
+        <p>- 반도체도 defect을 모니터링 해야하는데, 이걸 초음파를 통해서 계측한다는 것이다.</p>
+        <p>EUV</p>
+        <p>- Glass는 Si/Mo를 50tier를? 하고 Mask는 70~80 layer 정도 해서 보강간섭을 활용한다.</p>
+        <p>- Mask가 결국 중요할텐데 layer를 쌓는 것도 ALD를 통해서 진행하는 것이고, 그렇게 층층이 쌓는 과정에서 defect이 생기게 된다. Glass는 반사를 하니까 defect에 의해 반사도가 떨어지는 영향을 줄 수 있겠지만, Mask에서는 defect가 생기면 더욱 큰 문제가 된다. 그래서 Mask를 안만든다. 그래서 지금의 Mask와 이전의 Mask가 달라진다?</p>
+      </div>
+      <div class="note cmt"><b>[댓글]</b>
+        <p class="cmt-ctx">대상: “그래서 지금의 Mask와 이전의 Mask가 달라진다?”</p>
+        <p>이 부분 이해 못하긴 했어</p>
+      </div>
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. ArFi에서 EUV가 되면서 LELELE 에서 LE가 바뀌면 어떤 게 좋아지는가?</p>
+      <figure><img src="images/fig13.png" width="979" height="801" alt="손그림 — Half pitch와 LELELE · LE" loading="lazy"><figcaption>손그림 — Half pitch와 LELELE · LE (출처: 사용자 노션 캡처)</figcaption></figure>
+        <p>A.</p>
+        <p>- Step이 줄어 들면 Defect이 줄어들고 수율을 향상시킬 수 있다.</p>
+        <p>- 당연히 Edge placement Error나 step가 줄어들어 이득이겠지만 더 근본적인 장점이 있으니까 그걸 말해야지.</p>
+      </div>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>36pg</p>
+        <p>- 예전에는 Cell과 Peri가 옆에 있었는데 이제는 쌓더라.</p>
+        <p>37pg</p>
+        <p>- Intel이 얘기하는 power via라고 한다.</p>
+        <p>38pg</p>
+        <p>- Quality가 무엇인가? 성능, 특징, 신뢰성, 디자인, 서비스를 얘기한다.</p>
+        <p>- 반도체라는게 혼자 전부 다 만들 수 없다보니 이러한 수입 품질 관리가 필요하겠구나~ 정도만 잡고 넘어가면 될 듯 함. 그리고 이런 것들이 Quality management에 들어간다.</p>
+        <p>- 그래서 계속해서 Cost of Poor Quality에 대한 내용을 설명해주심. 이건 반도체 얘기라기 보다는 돈 버는 얘기</p>
+      </div>
+      <figure><img src="images/fig14.jpg" width="1400" height="1050" alt="교재 — Principle of SEM (입사 전자에서 나오는 신호)" loading="lazy"><figcaption>교재 — Principle of SEM (입사 전자에서 나오는 신호) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig15.png" width="652" height="300" alt="그림 — SE(비탄성 산란)와 BSE(탄성 산란)" loading="lazy"><figcaption>그림 — SE(비탄성 산란)와 BSE(탄성 산란) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Elastic scattering은 탄성 충돌로 운동량이 보전이 되는 것이다.</p>
+        <p class="sub">– P=m1v1+m2v2</p>
+        <p class="sub">– KE = 1/2m1v1</p>
+        <p>- 비탄성 충돌은 운동량이 보전이 되지 않는 것이다.</p>
+        <p class="sub">– 플라즈마 생성될 때 E-가 Ar을 때려서 e-와 Ar+ 분리되는 것도 비탄성 충돌이다.</p>
+        <p>- Auger electron은 Ion implantation 때 활용한다.</p>
+        <p>- TEM은 시편을 뚫고 나간 전자를 활용한다.</p>
+      </div>
+      <figure><img src="images/fig16.jpg" width="1400" height="1050" alt="교재 — 주사전자현미경과 광학현미경 비교" loading="lazy"><figcaption>교재 — 주사전자현미경과 광학현미경 비교 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 주사전자현미경은 진공에서 진행해야하지 아니면 공기 분자들과 충돌해서 전자가 전부 산란될 것이다.</p>
+        <p>- KLA 에서 측정할 때 검사 스팟이 점점 작아지다보니 전부 다 검사하기에는 시간이 오래 걸리니 모니터링을 하는 느낌으로 진행한다고 한다.</p>
+        <p class="sub">– 그래서 멀티 빔을 사용한다고 한다.</p>
+      </div>
+      <div class="note cmt"><b>[댓글]</b>
+        <p class="cmt-ctx">대상: “주사전자현미경은 진공에서 진행해야하지 아니면 공기 분자들과 충돌해서 전자가 전부 산란될 것이다.”</p>
+        <p>이런거 선뜻 설명을 못한다 내가.</p>
+      </div>
+      <figure><img src="images/fig17.jpg" width="1400" height="1050" alt="교재 — SEM Structure (SE · BSE · EDX)" loading="lazy"><figcaption>교재 — SEM Structure (SE · BSE · EDX) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig18.jpg" width="1400" height="1050" alt="교재 — Electron Beam for Analysis (신호별 발생 깊이)" loading="lazy"><figcaption>교재 — Electron Beam for Analysis (신호별 발생 깊이) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig19.jpg" width="1230" height="922" alt="교재 — Electron Beam for Analysis (SE · AE · BSE · X-ray)" loading="lazy"><figcaption>교재 — Electron Beam for Analysis (SE · AE · BSE · X-ray) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- SE는 충돌한 전자를 보는 것이다. 따라서 표면 정보를 많이 볼 수 있다.</p>
+        <p>- BSE는 더 깊이 들어갔다 나오기 때문에 이미지가 더 깊게 보인다.</p>
+        <p>- 전자가 어느정도 깊이까지 들었다가 나오는지 알려줌</p>
+      </div>
+      <figure><img src="images/fig20.jpg" width="1400" height="1050" alt="교재 — In Line SEM Image (SE line profile)" loading="lazy"><figcaption>교재 — In Line SEM Image (SE line profile) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이게 그러면 intensity가 낮아진다는 건가?</p>
+      </div>
+      <figure><img src="images/fig21.jpg" width="1182" height="900" alt="교재 — SEM Image (ONO 막 두께 측정)" loading="lazy"><figcaption>교재 — SEM Image (ONO 막 두께 측정) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig22.jpg" width="1400" height="1050" alt="교재 — SEM Image (Hole의 SE · BSE 이미지와 line profile)" loading="lazy"><figcaption>교재 — SEM Image (Hole의 SE · BSE 이미지와 line profile) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 표면쪽은 SE로 깊은쪽은 BSE로 본다.</p>
+        <p>- 바닥 쪽을 보는데 SE로 보려고 한다면 허수가 보이는 것이다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s8">8. Risk Management</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 내가 계획을 세웠을 때 그 일을 진행하지 못할 수도 할 수도 있는 상황이 Risk 인 것이다. Material를 시킬 때도 그게 언제까지 올 수 있게 잘 관리하는지가 프로젝트를 성공적으로 완성시키는 데 영향을 주는 중요한 factor이다.</p>
+        <p>이제부터는 Inspection에 대해서 배우자. 지금까지는 Meterology 였다.</p>
+        <p>74pg 사진추가</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s9">9. Inspection</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 그렇다면 Inspection이 많아지면 무조건 좋은 것인가?</p>
+        <p>- 검사도 결국 하나의 step이고, step이 많아질 수록 defect이 생길 확률이 높아진다.</p>
+        <p>76, 77pg</p>
+        <p>- 스캔 하다가 particle이 있게 되면 산란이 일어나고, 그걸 광검출기로 발견하면 particle를 탐지하는 것이다.</p>
+        <p>- 그래서 이런식으로 particle을 검출하는 것은 hard particle을 검출하는 것이다.</p>
+      </div>
+
+      <h3 id="s9-1">Inspector - Bright/Dark Field</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 밝은 것은 기본적으로 빛이 가해지고 산란되어 약해지는 부분을 파악하는 것이고, 어두운 것은 빛이 가해지는걸 중앙부에서 막고 가장자리에 빛을 가하는 메커니즘이다. 그래서 defect이 있는 부분만 밝게 빛나게 된다.</p>
+        <p>- 기본적인 세팅이 밝은가, 어두운가에 대한 얘기이다.</p>
+      </div>
+
+      <h3 id="s9-2">Inspection process</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- photo-etch-clean하고 검사를 하고 review 진행한다.</p>
+        <p class="sub">– 실제로 검사하는 것보다 Review 하는 장비가 많다. So. 이게 다 COPQ</p>
+        <p class="sub">– 이런 걸 Vision 검사로 하고, 이러한 수고를 줄일 때 AI가 활용될 여지가 있는 것이다.</p>
+      </div>
+
+      <h3 id="s9-3">Gauge R&amp;R</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 실험실에서와 비슷하게 반복성과 재현성이 중요하다.</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>필기는 사용자가 노션에 정리한 원문 그대로이며, 이미지는 교재·강의 슬라이드·판서 촬영본입니다.</p>
+      <p><span id="updatedAt"></span> · <a id="notionLink" href="#" target="_blank" rel="noopener" hidden>Notion 원본 보기</a> · <a href="../../index.html">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

@@ -357,6 +357,54 @@ window.SITE = {
       notion: "https://app.notion.com/p/42a6b8b7c6bb80d7ad91d6368752c754"
     },
     {
+      id: "thein-day26",
+      area: "thein",
+      title: "더인 교육 26일차 정리",
+      short: "26일차",
+      category: "더인 교육",
+      summary: "웨이퍼 결함 분류 팀 프로젝트 안내, 함수(def)와 모듈, NumPy, 클래스 불균형과 데이터 증강, Pandas·pkl(LSWMD), KNN·SVM·혼동 행렬·Random Forest 실습을 정리한 노트.",
+      tags: ["더인 교육", "26일차", "Python", "NumPy", "Pandas", "pkl", "Kaggle", "Wafer Map", "데이터 증강", "KNN", "SVM", "Random Forest", "혼동 행렬", "머신러닝"],
+      date: "2026-12-08",
+      updated: "2026-12-14",
+      notion: "https://app.notion.com/p/4306b8b7c6bb80aca0bbfa84c88b9add"
+    },
+    {
+      id: "thein-day28",
+      area: "thein",
+      title: "더인 교육 28일차 정리",
+      short: "28일차",
+      category: "더인 교육",
+      summary: "MI와 COPQ, 단계별·누적 Yield, Parametric·Systematic·Hard Defect, Target Yield, Wafer map, Edge 수율과 contact 저항, Edge Placement Error, EUV 확률 결함, SEM(SE·BSE), Inspection, Gauge R&R을 정리한 노트.",
+      tags: ["더인 교육", "28일차", "MI", "Metrology", "Inspection", "COPQ", "Yield", "수율", "Defect", "Wafer Map", "Etch Bias", "EPE", "EUV", "LER", "LWR", "SEM", "BSE", "Gauge R&R"],
+      date: "2026-12-10",
+      updated: "2026-12-14",
+      notion: "https://app.notion.com/p/4326b8b7c6bb80fba4ecf3a3eb6cd7df"
+    },
+    {
+      id: "thein-day29",
+      area: "thein",
+      title: "더인 교육 29일차 정리",
+      short: "29일차",
+      category: "더인 교육",
+      summary: "인공 신경망·ReLU·손실 함수·역전파, VS Code 터미널 사용법, CNN의 Convolution·Stride·Padding·Pooling과 Shape 변화, Kaggle 데이터 실습, 팀 프로젝트 아이디어를 정리한 노트.",
+      tags: ["더인 교육", "29일차", "인공 신경망", "ReLU", "손실 함수", "역전파", "CNN", "Convolution", "Stride", "Padding", "Pooling", "PyTorch", "VS Code", "PowerShell", "Kaggle"],
+      date: "2026-12-11",
+      updated: "2026-12-14",
+      notion: "https://app.notion.com/p/4336b8b7c6bb8061b6abdcb40e23aea4"
+    },
+    {
+      id: "thein-day30",
+      area: "thein",
+      title: "더인 교육 30일차 정리",
+      short: "30일차",
+      category: "더인 교육",
+      summary: "CNN의 Conv → ReLU → Pool 구조, PyTorch 모듈, WaferCNN, Max Pooling, Flatten, 역전파, Git과 GitHub를 정리한 노트.",
+      tags: ["더인 교육", "30일차", "CNN", "Conv2d", "ReLU", "MaxPool2d", "Flatten", "PyTorch", "WaferCNN", "Grad-CAM", "역전파", "Git", "GitHub"],
+      date: "2026-12-15",
+      updated: "2026-12-14",
+      notion: "https://app.notion.com/p/4366b8b7c6bb8072ba6ddca1c86db6d3"
+    },
+    {
       id: "thein-day24",
       area: "thein",
       title: "더인 교육 24일차 정리",

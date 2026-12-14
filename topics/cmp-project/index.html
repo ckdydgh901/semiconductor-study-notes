@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMP 제거율 예측 · 이상 사전 경보 프로젝트</title>
+<meta name="description" content="PHM 2016 CMP 데이터 팀 프로젝트를 처음부터 쉽게 정리한 기록">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-topic="cmp-project">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="주제"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">CMP 프로젝트</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+
+    <header class="cover">
+      <h1>CMP 제거율 예측 · 이상 사전 경보 프로젝트</h1>
+      <p class="meta">PHM Society 2016 Data Challenge의 CMP 데이터로 진행한 팀 프로젝트를, 처음 보는 사람도 따라올 수 있게 정리했다.</p>
+      <p class="meta">출처: 팀 분석 노트북(2026-12-14 기준)과 그 내용을 이해하며 나눈 질문·답.</p>
+      <div class="callout"><b>읽기 전에</b>: 분석은 계속 바뀔 수 있어 숫자는 <b>2026-12-14 노트북 기준</b>이다. <b>(예시)</b>라고 적은 숫자는 이해를 돕기 위해 만든 값이며 실제 결과가 아니다.</div>
+    </header>
+
+    <section>
+      <h2 id="s0">0. 한눈에 보기</h2>
+      <div class="flow">
+        <span class="chip c2">1초 단위 센서 기록</span><span class="arrow">→</span>
+        <span class="chip c2">웨이퍼 1장 = 1줄로 요약</span><span class="arrow">→</span>
+        <span class="chip c2">변수 95개 → 46개</span><span class="arrow">→</span>
+        <span class="chip c1">공정 변수만으로는 미래 예측 어려움</span><span class="arrow">→</span>
+        <span class="chip c1">직전 웨이퍼 제거율 활용</span><span class="arrow">→</span>
+        <span class="chip c1">연마 전 경보</span>
+      </div>
+      <p><b>처음 생각</b>: CMP로 웨이퍼를 연마하다가 문제가 생길 것 같으면, 장비의 센서값으로 경보를 보내자.</p>
+      <p><b>확인한 것</b>: 웨이퍼 단위로 요약한 센서값만으로는 이상 웨이퍼를 거의 구별하지 못했다(Test AUC 약 0.5).</p>
+      <p><b>바뀐 방향</b>: <b class="k">갈기 전에</b>, 같은 그룹의 <b class="k">직전 웨이퍼들의 제거율</b>을 보고 다음 웨이퍼의 이상 가능성을 예측해 경보를 올린다.</p>
+    </section>
+
+    <section>
+      <h2 id="s1">1. 프로젝트 개요</h2>
+      <h3 id="s1-1">1-1. 배경</h3>
+      <ul>
+        <li><b>CMP</b>(화학적 기계적 연마): 웨이퍼 표면을 갈아서 평평하게 만드는 공정</li>
+        <li><b>제거율(RR)</b>: 표면이 얼마나 깎였는지를 나타내는 값. 품질을 좌우한다</li>
+        <li><b>문제</b>: 제거율은 <b>연마가 끝난 뒤 따로 재야</b> 알 수 있어, 이상이 생겨도 뒤늦게 발견된다</li>
+      </ul>
+      <h3 id="s1-2">1-2. 처음 세운 목표</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>목표</th><th>쉽게 말하면</th></tr></thead>
+        <tbody>
+          <tr><td>① 핵심 변수 3~4개 도출</td><td>깎이는 양에 무엇이 가장 영향을 주나?</td></tr>
+          <tr><td>② 제거율 예측 모델</td><td>재지 않고 얼마나 깎일지 맞힐 수 있나?</td></tr>
+          <tr><td>③ 이상 발생 전 사전 탐지</td><td>문제가 생기기 전에 알려줄 수 있나?</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. 이 프로젝트는 딥러닝(CNN)인가?</p>
+        <p>A. 아니다. 딥러닝이 아닌 머신러닝이다. 선형회귀·로지스틱 회귀·랜덤포레스트·XGBoost를 썼다. 웨이퍼 1장을 한 줄로 요약한 <b>표 데이터</b>라서, 이미지에 주로 쓰는 CNN은 쓰지 않았다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s2">2. 데이터</h2>
+      <p>표가 두 종류다. 두 표는 <code>WAFER_ID</code>(웨이퍼 번호)와 <code>STAGE</code>(A/B)가 같은 것끼리 연결한다.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th></th><th>센서 데이터 (X)</th><th>정답 (y)</th></tr></thead>
+        <tbody>
+          <tr><td>내용</td><td>연마 중 1초마다 기록한 값</td><td>웨이퍼의 평균 제거율</td></tr>
+          <tr><td>양</td><td>웨이퍼 1장당 약 340줄(약 6분)</td><td>웨이퍼 1장당 1개</td></tr>
+        </tbody>
+      </table></div>
+      <h3 id="s2-1">2-1. 원래 변수 25개</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>분류</th><th>개수</th><th>쉽게 말하면</th></tr></thead>
+        <tbody>
+          <tr><td>식별</td><td>4</td><td>어느 장비, 어느 웨이퍼, 몇 시</td></tr>
+          <tr><td>공정 구분</td><td>2</td><td>A/B 단계, 챔버 1~6</td></tr>
+          <tr><td>소모품 사용량</td><td>6</td><td>부품을 얼마나 오래 썼나(교체하면 다시 0부터)</td></tr>
+          <tr><td>압력</td><td>6</td><td>웨이퍼를 누르는 힘</td></tr>
+          <tr><td>슬러리</td><td>3</td><td>연마액이 흐르는 양</td></tr>
+          <tr><td>회전</td><td>3</td><td>도는 속도</td></tr>
+          <tr><td>기타</td><td>1</td><td>드레싱용 물이 나오는지(0/1)</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><b>드레서(Dresser)</b>: 닳아서 미끄러워진 연마 패드를 다시 거칠게 다듬는 부품. 뒤에서 중요하게 나온다.</li>
+        <li>센서값은 대회 측에서 크기를 바꿔 놓아 실제 단위가 아니다.</li>
+        <li>처음 받은 파일은 Train 1,981 / Validation 424 / Test 424장(모두 2,829장)이다. 뒤의 3-5에서 시간순으로 다시 나눈다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="s3">3. 전처리: 모델이 볼 수 있게 다듬기</h2>
+
+      <h3 id="s3-1">3-1. 불러오기와 확인</h3>
+      <p>센서 웨이퍼 수와 정답 행 수가 1:1로 맞고, 빈 값(결측치)은 0개였다.</p>
+
+      <h3 id="s3-2">3-2. 세 그룹(모드)으로 나누기</h3>
+      <p>공정 단계(STAGE)와 거치는 챔버에 따라 제거율 수준이 크게 다르다. 모든 웨이퍼는 챔버 3개를 거친다.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>그룹</th><th>단계</th><th>챔버</th><th>웨이퍼(받은 Train 기준)</th><th>제거율 중앙값</th></tr></thead>
+        <tbody>
+          <tr><td>A_1~3</td><td>A</td><td>1→2→3</td><td>368</td><td>약 151</td></tr>
+          <tr><td>A_4~6</td><td>A</td><td>4→5→6</td><td>798</td><td>약 73</td></tr>
+          <tr><td>B_4~6</td><td>B</td><td>4→5→6</td><td>815</td><td>약 82</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="s3-3">3-3. 잘못 잰 값 빼기</h3>
+      <p>제거율이 4,000대인 값 4개는 같은 그룹의 정상 범위(약 140~164)보다 약 28배 커서, 실제 공정 결과가 아니라 측정·기록 오류로 판단해 뺐다(1,981 → 1,977장).</p>
+      <div class="callout"><b>측정 오류와 공정 이상은 다르다</b>: 실제로 나올 수 없는 값은 지우지만, 평소 범위를 벗어난 제거율은 <b>예측해야 할 대상</b>이라 남긴다.</div>
+
+      <h3 id="s3-4">3-4. 웨이퍼 1장을 1줄로 요약하기</h3>
+      <p>정답(제거율)은 웨이퍼당 1개인데 센서 기록은 약 340줄이다. 모델은 <b>"한 줄 = 문제 하나 + 정답 하나"</b> 형태로 배우기 때문에 길이를 맞춰야 한다.</p>
+      <p>줄어드는 것은 <b>줄(행)</b>이고, 늘어나는 것은 <b>칸(변수)</b>이다. 340개 값을 숫자 하나로는 다 담을 수 없어서 여러 계산을 한다.</p>
+      <p>예시: 압력이 6초 동안 <code>0, 0, 4, 6, 5, 0</code>이었다면 (예시)</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>뽑는 특징</th><th>값</th><th>알 수 있는 것</th></tr></thead>
+        <tbody>
+          <tr><td>평균</td><td>2.5</td><td>전체적인 수준</td></tr>
+          <tr><td>최댓값 / 최솟값</td><td>6 / 0</td><td>가장 높고 낮은 값</td></tr>
+          <tr><td>0 제외 평균</td><td>5</td><td>작동할 때 얼마나 세게 눌렀나</td></tr>
+          <tr><td>ON 비율</td><td>0.5</td><td>얼마나 오래 켜져 있었나</td></tr>
+        </tbody>
+      </table></div>
+      <p>표준편차(흔들린 정도)도 함께 뽑는다. 이렇게 만들어진 값이 <b>95개</b>다.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>계산 방법</th><th>적용한 대상</th><th>만들어진 값</th></tr></thead>
+        <tbody>
+          <tr><td>평균, 표준편차, 최솟값, 최댓값</td><td>센서 13개</td><td>13 × 4 = 52</td></tr>
+          <tr><td>0 제외 평균, 0 제외 표준편차</td><td>센서 12개</td><td>12 × 2 = 24</td></tr>
+          <tr><td>ON 비율</td><td>센서 12개</td><td>12</td></tr>
+          <tr><td>최댓값</td><td>소모품 사용량 6개</td><td>6</td></tr>
+          <tr><td>끝 시각 − 시작 시각</td><td>처리 시간</td><td>1</td></tr>
+          <tr><td><b>합계</b></td><td></td><td><b>95</b></td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>센서 13개 = 압력 6 + 슬러리 3 + 회전 3 + 드레싱 물 1. 드레싱 물은 0/1 값이라 0 제외와 ON 비율에서 뺐다.</li>
+        <li>소모품 사용량과 처리 시간은 센서가 아니라 <b>누적 기록</b>과 <b>시각 계산</b>이다.</li>
+        <li>노트북 3-4의 "88개"는 식별·정답 5개를 포함한 수다. 88 − 5 + ON 비율 12 = 95.</li>
+      </ul>
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. 여러 값이 어떻게 하나로 요약되는가?</p>
+        <p>A. 저절로 되는 것이 아니라, 여러 값을 넣으면 하나가 나오는 계산을 정해서 적용한 것이다. 세로로 쌓인 값을 계산 하나로 숫자 하나로 만들고, 그 숫자들을 가로로 나열한다. 코드에서는 같은 웨이퍼끼리 묶은 뒤(<code>groupby</code>) 평균·최대 등을 구하고, 옆으로 붙인다(<code>concat</code>).</p>
+        <p class="q">Q. 그러면 무엇을 잃는가?</p>
+        <p>A. 값이 언제 오르고 언제 내렸는지 같은 <b>순서 정보</b>는 사라진다.</p>
+      </div>
+
+      <h3 id="s3-4-1">3-4-1. ON 비율을 따로 만드는 이유</h3>
+      <p>평균만 보면 <b>세게 잠깐</b>과 <b>약하게 오래</b>를 구별할 수 없다. (예시)</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>웨이퍼</th><th>6초 동안의 압력</th><th>평균</th><th>0 제외 평균</th><th>ON 비율</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td><code>6 6 0 0 0 0</code></td><td>2</td><td>6</td><td>0.33</td></tr>
+          <tr><td>B</td><td><code>2 2 2 2 2 2</code></td><td>2</td><td>2</td><td>1.00</td></tr>
+        </tbody>
+      </table></div>
+      <p>값이 0이 아니면 1, 0이면 0으로 바꾼 뒤 웨이퍼별로 평균을 내면 그것이 켜져 있던 비율이다. 결과는 압력 6개 0.59~0.66, 슬러리 A·B 0.79, 슬러리 C 0.60, 헤드 회전 1.00, 웨이퍼·스테이지 회전 0.3~0.4였다.</p>
+      <figure><img src="images/on-ratio.png" width="1089" height="490" alt="센서별 평균 ON 비율 막대그래프" loading="lazy"><figcaption>센서별 평균 ON 비율 (출처: 팀 분석 노트북)</figcaption></figure>
+
+      <h3 id="s3-5">3-5. 시간순으로 다시 나누기</h3>
+      <p>받은 Train / Validation / Test는 <b>시간이 섞여 있었다.</b> 하려는 일은 과거를 보고 미래를 맞히는 것이므로, 변수를 고르기 <b>전에</b> 전체를 시간순으로 줄 세우고 <b>드레서 교체 주기</b>로 다시 나눴다. 드레서를 새것으로 바꾸면 사용량이 0으로 돌아가므로, 교체부터 다음 교체까지가 한 주기다.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>구분</th><th>교체 주기</th><th>기간</th><th>웨이퍼</th><th>쓰임</th></tr></thead>
+        <tbody>
+          <tr><td>Train</td><td>0, 1</td><td>0~27일</td><td>1,027</td><td>공부하기</td></tr>
+          <tr><td>Val</td><td>2</td><td>27~46일</td><td>998</td><td>모의고사</td></tr>
+          <tr><td>Test</td><td>3</td><td>46~65일</td><td>800</td><td>진짜 시험</td></tr>
+        </tbody>
+      </table></div>
+      <figure><img src="images/split.png" width="1489" height="440" alt="드레서 사용량이 톱니 모양으로 늘었다가 교체 때 0이 되는 그래프" loading="lazy"><figcaption>드레서 사용량과 교체 시점. 이후 변수 제거·선정은 Train만 사용한다. (출처: 팀 분석 노트북)</figcaption></figure>
+
+      <h3 id="s3-6">3-6. 필요 없는 변수 빼기 (95 → 46)</h3>
+      <div class="flow">
+        <span class="chip c2">95</span><span class="arrow">→</span>
+        <span class="chip c2">86 (값이 일정)</span><span class="arrow">→</span>
+        <span class="chip c2">62 (① 0 섞임)</span><span class="arrow">→</span>
+        <span class="chip c2">57 (② 같은 센서 중복)</span><span class="arrow">→</span>
+        <span class="chip c1">46 (③ 다른 센서 중복)</span>
+      </div>
+
+      <h4 id="s3-6-1">값이 늘 같은 변수</h4>
+      <p>최솟값 변수 9개는 모든 웨이퍼에서 0이었다. 웨이퍼를 구별할 수 없으므로 제거했다.</p>
+
+      <h4 id="s3-6-2">① 0이 섞인 평균·표준편차</h4>
+      <p>대기 중에는 0이 기록되므로, 0까지 넣어 계산한 평균은 <b>센서의 세기가 아니라 켜져 있던 시간</b>을 재는 값이 된다. 팀은 이것을 의심만 하지 않고 확인했다. <b>r(상관계수)</b>은 1에 가까울수록 함께 움직이고, 0에 가까우면 관련이 없다는 뜻이다.</p>
+      <ul>
+        <li>챔버 압력과 슬러리 C (둘 다 가동한 939장): 0 포함 평균은 r = 0.91, 0 제외 평균은 r = −0.14. 0.91은 <b>함께 켜지고 꺼져서 생긴 가짜 상관</b>이었다.</li>
+        <li>센서 12개 전체: ON 비율과의 상관이 0 포함 평균은 0.89~0.99였고, 0 제외 평균은 대부분 0에 가까웠다.</li>
+        <li>표준편차는 이론값과 비교해 한 번 더 확인했고, 결국 0 포함 평균·표준편차 24개를 뺐다.</li>
+      </ul>
+      <figure><img src="images/zero-corr.png" width="1189" height="470" alt="0 포함 평균의 상관 0.91과 0 제외 평균의 상관 -0.14 비교 산점도" loading="lazy"><figcaption>0을 빼면 상관이 사라진다 (출처: 팀 분석 노트북)</figcaption></figure>
+      <p>정보를 버린 것이 아니라 <b>둘로 나눠 남긴 것</b>이다. 세기와 흔들림은 <code>_act_mean</code>·<code>_act_std</code>, 켜진 시간은 <code>_on</code>에 남는다.</p>
+
+      <h4 id="s3-6-3">② 같은 센서 안의 중복 (상관 0.95 이상)</h4>
+      <p>한 센서에서 뽑은 값끼리 거의 같으면 하나만 남겼다. 5개를 뺐고, 대부분 <code>_max</code>가 <code>_act_</code> 값과 겹쳤다.</p>
+
+      <h4 id="s3-6-4">③ 다른 센서끼리의 중복 (상관 0.99 이상)</h4>
+      <p>다른 센서는 재는 대상이 다르므로 더 조심했다. 0.95 이상인 37쌍을 구간별로 확인한 뒤 기준을 정했다.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>구간</th><th>쌍 수</th><th>주로 어떤 것</th><th>판단</th></tr></thead>
+        <tbody>
+          <tr><td>0.99 이상</td><td>27</td><td>ON 비율끼리(22쌍), 함께 교체되는 소모품 등</td><td>사실상 같은 값 → 제거</td></tr>
+          <tr><td>0.95~0.99</td><td>10</td><td>대부분 에어백 압력끼리</td><td>누르는 위치가 다름 → 남김</td></tr>
+        </tbody>
+      </table></div>
+      <p>여러 변수가 서로 모두 짝이 되기 때문에, 27쌍이지만 실제로 뺀 것은 11개다.</p>
+
+      <h4 id="s3-6-5">이 과정에서 알게 된 것</h4>
+      <ul>
+        <li>압력 6종과 슬러리 C는 거의 같은 시간에 켜지고 꺼진다.</li>
+        <li>슬러리 A·B는 같이 동작한다.</li>
+        <li>백킹 필름·멤브레인·가압 시트는 사용량이 같다(함께 교체되는 것으로 해석).</li>
+      </ul>
+
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. act가 정확히 무엇인가?</p>
+        <p>A. active(작동 중)의 줄임말로, 0인 구간을 빼고 계산했다는 이름표다. 압력이 <code>6 6 0 0 0 0</code>이면 <code>_mean</code>은 2, <code>_act_mean</code>은 6, <code>_on</code>은 0.33이다.</p>
+        <p class="q">Q. 상관이 높으면 왜 지우는가?</p>
+        <p>A. 같은 말을 두 번 하는 것이라서다. 키를 cm와 inch로 둘 다 적어도 알게 되는 것은 하나다. 또 비슷한 변수가 여러 개 남으면 중요도가 쪼개져, 덜 중요한 다른 변수가 1등처럼 보일 수 있다. 다만 0.95가 완전히 같다는 뜻은 아니어서, 기준값을 어디로 잡을지는 판단이다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s4">4. 공정 변수는 제거율을 얼마나 설명하는가</h2>
+      <h3 id="s4-1">4-1. 무엇을 어떻게 보는가</h3>
+      <ol>
+        <li>남은 46개 중 무엇이 제거율과 관련 있나?</li>
+        <li>그 공정 변수만으로 미래 웨이퍼의 제거율을 맞힐 수 있나?</li>
+      </ol>
+      <p>계산은 Train(주기 0, 1)으로만 하고, Val(주기 2)은 미래를 맞히는지 확인할 때만 쓴다. 그룹마다 제거율 수준이 달라(Train 평균 약 149 / 68 / 72), 그대로 분석하면 "어느 그룹인지"만 중요하게 나온다. 그래서 <b>각자의 그룹 평균을 뺀 값(RR 편차)</b>을 맞힐 대상으로 썼다.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>웨이퍼 (예시)</th><th>제거율</th><th>그룹 평균</th><th>RR 편차</th></tr></thead>
+        <tbody>
+          <tr><td>A_1~3의 한 장</td><td>152</td><td>149</td><td>+3</td></tr>
+          <tr><td>B_4~6의 한 장</td><td>75</td><td>72</td><td>+3</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="s4-2">4-2. 세 가지 평가 방법</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>방법</th><th>던지는 질문</th><th>모델이 필요한가</th></tr></thead>
+        <tbody>
+          <tr><td>스피어만 상관계수</td><td>변수가 커질 때 제거율도 일정한 방향으로 움직이나?</td><td>아니오(계산만)</td></tr>
+          <tr><td>랜덤포레스트 중요도</td><td>모델이 맞히면서 이 변수를 얼마나 썼나?</td><td>랜덤포레스트</td></tr>
+          <tr><td>퍼뮤테이션 중요도</td><td>이 변수 값을 뒤섞으면 얼마나 못 맞히게 되나?</td><td>랜덤포레스트를 이용</td></tr>
+        </tbody>
+      </table></div>
+      <p>세 가지는 <b>모델이 아니라 평가 방법</b>이다. 모델(데이터로 배워 값을 맞히는 것)은 랜덤포레스트 하나다. 팀이 이 셋을 고른 이유는 한 가지 방법의 약점에 결과가 좌우되지 않게 하기 위해서이며, 반드시 이 셋이어야 하는 것은 아니다.</p>
+
+      <h3 id="s4-3">4-3. 결과와 점수 읽는 법</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>방법</th><th>점수의 뜻</th><th>1위 드레서 사용량</th><th>2위 처리 시간</th></tr></thead>
+        <tbody>
+          <tr><td>스피어만</td><td>함께 움직이는 정도(0~1)</td><td>0.62</td><td>0.34</td></tr>
+          <tr><td>랜덤포레스트</td><td>46개 중 차지한 비중(모두 더하면 1)</td><td>0.58</td><td>0.09</td></tr>
+          <tr><td>퍼뮤테이션</td><td>섞었을 때 R²가 떨어진 양</td><td>0.22</td><td>0.07</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>세 방법 모두에서 1·2위가 같았다. 점수의 뜻이 달라서 <b>숫자끼리가 아니라 순위</b>를 비교한다.</li>
+        <li>3위부터는 방법마다 순위가 크게 다르고, 점수가 0.01 안팎이라 사실상 영향이 없다고 봤다.</li>
+        <li>드레서 사용량은 늘수록 제거율이 낮아지는 쪽이다(Train 기준).</li>
+      </ul>
+      <figure><img src="images/importance.png" width="1990" height="544" alt="세 가지 방법의 상위 10개 변수 중요도 막대그래프" loading="lazy"><figcaption>방법별 상위 10개 변수. 빨간색이 드레서 사용량과 처리 시간 (출처: 팀 분석 노트북)</figcaption></figure>
+
+      <h4 id="s4-3-1">퍼뮤테이션 중요도를 천천히</h4>
+      <ol>
+        <li>모델이 웨이퍼의 변수를 보고 제거율을 맞힌다(시험 보기).</li>
+        <li>점수가 R²다. 0.80이 나왔다고 하자. (예시)</li>
+        <li>드레서 사용량 칸만 웨이퍼끼리 뒤바꾼다. 100인 웨이퍼를 500이라고 잘못 알려주는 셈이다.</li>
+        <li>다시 시험을 본다. 0.30으로 떨어졌다면 그 차이 0.50이 이 변수의 점수다. 거의 그대로라면 안 보고 있던 변수다.</li>
+        <li>원래대로 돌려놓고 다음 변수를 섞는다.</li>
+      </ol>
+      <p>그러니 0.22는 "드레서 사용량의 R²"가 아니라, <b>그 값을 망가뜨렸더니 모델의 R²가 깎인 양</b>이다.</p>
+
+      <h3 id="s4-4">4-4. 그런데 미래는 맞히지 못했다</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>확인한 곳</th><th>R²</th><th>MAE (모델)</th><th>MAE (평균 찍기)</th></tr></thead>
+        <tbody>
+          <tr><td>Train 안 시간순 교차검증</td><td>0.016</td><td>4.22</td><td>5.47</td></tr>
+          <tr><td>Val (미래 주기)</td><td>−1.66</td><td>7.65</td><td>8.40</td></tr>
+        </tbody>
+      </table></div>
+      <figure><img src="images/future-r2.png" width="1390" height="440" alt="Val 기간의 실제값은 위에 있는데 예측선은 0 근처로 내려가는 그래프" loading="lazy"><figcaption>27일 이후 실제값(빨간 점)은 위에 있는데 예측(파란 선)은 0 근처로 내려간다 (출처: 팀 분석 노트북)</figcaption></figure>
+
+      <h4 id="s4-4-1">R²가 음수라는 뜻</h4>
+      <p>R²는 어떤 수를 제곱한 값이 아니라 점수의 이름이다. <b>R² = 1 − (모델이 틀린 크기) ÷ (평균으로 답했을 때 틀린 크기)</b>이고, 틀린 크기는 틀린 값을 제곱해 더한 것이다. (예시)</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>실제</th><th>평균 10으로 답하면</th><th>모델이 8로 답하면</th></tr></thead>
+        <tbody>
+          <tr><td>8</td><td>2 틀림 → 4</td><td>0 틀림 → 0</td></tr>
+          <tr><td>10</td><td>0 틀림 → 0</td><td>2 틀림 → 4</td></tr>
+          <tr><td>12</td><td>2 틀림 → 4</td><td>4 틀림 → 16</td></tr>
+          <tr><td><b>합</b></td><td><b>8</b></td><td><b>20</b></td></tr>
+        </tbody>
+      </table></div>
+      <p>R² = 1 − 20 ÷ 8 = −1.5. <b>평균으로 답하는 것보다 더 많이 틀리면 음수</b>다. −1.66은 틀린 크기(제곱해 더한 값)가 평균으로 답했을 때의 약 2.7배라는 뜻이다. "거의 다 틀렸다"는 개수의 뜻이 아니라, 전체적으로 낮게 답해 크게 빗나갔다는 뜻이다.</p>
+      <p>MAE(평균적으로 빗나간 크기)는 찍기보다 조금 나은데 R²가 음수인 것은 <b>비교하는 평균이 달라서</b>다. R²는 Val의 실제 평균(지나 봐야 아는 값)과 비교하고, "평균 찍기"는 Train 때의 평균을 쓴다.</p>
+
+      <h3 id="s4-5">4-5. 어떻게 해석하는가</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>말할 수 있다</th><th>말하면 안 된다</th></tr></thead>
+        <tbody>
+          <tr><td>46개 중에서는 두 변수가 상대적으로 중요했다</td><td>두 변수가 제거율을 결정한다</td></tr>
+          <tr><td>이번 방법으로는 미래 예측이 어려웠다</td><td>센서로는 영원히 불가능하다</td></tr>
+          <tr><td>제거율 수준이 시간에 따라 달라졌다</td><td>왜 올라갔는지 원인을 밝혔다</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>왜 못 맞혔나</b> (예시): 예전에는 드레서 사용량 100일 때 제거율이 80이었는데 나중에는 90이라면, 예전만 배운 모델은 80이라고 답해 10만큼 틀린다. 사용량은 교체할 때마다 0부터 다시 시작해서, 숫자 100만으로는 예전의 100인지 나중의 100인지 알 수 없다.</p>
+
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. 46개를 다 썼는데 왜 2개만 관련 있다고 하는가?</p>
+        <p>A. 어느 변수가 중요한지 미리 알 수 없어 46개를 모두 넣고 평가했고, 그 결과 2개가 눈에 띄었다. 4장은 변수를 잘라낸 것이 아니라 <b>확인한 것</b>이다. 46개는 그대로 저장했다.</p>
+        <p class="q">Q. 그 2개만 넣고 학습하면 잘 맞히는가?</p>
+        <p>A. 그렇게 볼 수 없다. 두 변수가 제거율을 거의 정해 준다면 맞겠지만, "대체로 그런 경향"이면 빠진 다른 이유 때문에 틀린다. 46개에는 이 2개가 이미 들어 있었는데도 못 맞혔다. 2개만 넣은 결과는 따로 돌려 보지 않았다.</p>
+        <p class="q">Q. 장비 센서로는 제거율을 영원히 예측할 수 없는가?</p>
+        <p>A. 아니다. 웨이퍼 단위 요약값 46개와 랜덤포레스트로, 0~27일을 배워 27~46일을 맞히는 데 실패한 것이다. 챔버별 요약, 연마 중 값이 변한 모양, 다른 모델은 확인하지 않았다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s5">5. 모델링: 직전 웨이퍼를 보고 경보하기</h2>
+
+      <h3 id="s5-1">5-1. 제거율 수준이 올라간다 (drift)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>그룹 (평균 제거율)</th><th>Train</th><th>Val</th><th>Test</th></tr></thead>
+        <tbody>
+          <tr><td>A_1~3</td><td>149.4</td><td>152.6</td><td>152.5</td></tr>
+          <tr><td>A_4~6</td><td>68.1</td><td>75.7</td><td>76.1</td></tr>
+          <tr><td>B_4~6</td><td>71.6</td><td>82.2</td><td>87.0</td></tr>
+        </tbody>
+      </table></div>
+      <p>고정된 기준을 쓰면 나중 웨이퍼는 대부분 "높음"이 된다. 그래서 <b>최근 웨이퍼를 기준으로 계속 갱신되는 평소 수준</b>을 쓴다.</p>
+
+      <h3 id="s5-2">5-2. 평소 수준과 이상의 정의</h3>
+      <ul>
+        <li>같은 그룹의 <b>직전 200장</b>에서 <b>중앙값</b>(평소 수준)과 정상 범위(P5~P95, 아래 5%~위 95%)를 계산한다. 새 웨이퍼가 들어오면 가장 오래된 한 장이 빠진다.</li>
+        <li>이 범위를 벗어나면 <b>이상</b>이다.</li>
+        <li>앞에 쌓인 웨이퍼가 50장 미만인 맨 처음 150장(그룹당 50장)은 판단하지 않는다. 시험 구간은 앞 기록이 이미 충분해 800장 모두 판단한다.</li>
+        <li>이상 비율: Train 19.3%, Val 19.5%, Test 12.0%.</li>
+      </ul>
+      <p>중앙값은 가운데 값이라 한두 장이 크게 튀어도 잘 흔들리지 않는다. <code>70, 71, 72, 73, 100</code>의 평균은 77.2지만 중앙값은 72다. (예시)</p>
+      <p>세 그룹을 한 모델이 함께 배울 수 있게, 각 웨이퍼의 제거율에서 그 그룹의 중앙값을 뺀 값(<code>DEV</code>)을 쓴다. A_1~3의 153(평소 150)과 B_4~6의 75(평소 72)는 둘 다 "평소보다 +3"이 된다(예시). 표준편차로 나누는 표준화까지는 하지 않는다.</p>
+      <div class="callout"><b>주의</b>: 여기서 "이상"은 <b>최근과 통계적으로 다른 웨이퍼</b>라는 뜻이며, 실제 불량과 같지 않다.</div>
+
+      <h3 id="s5-3">5-3. 제거율 숫자 예측</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>방법</th><th>Val MAE</th><th>Test MAE</th></tr></thead>
+        <tbody>
+          <tr><td>직전 1장 값 그대로</td><td>2.628</td><td>2.966</td></tr>
+          <tr><td>직전 3장 평균</td><td>2.443</td><td>2.754</td></tr>
+          <tr><td>최근 200장 중앙값</td><td>5.003</td><td>4.100</td></tr>
+          <tr><td><b>선형회귀(LR)</b></td><td><b>2.343</b></td><td><b>2.647</b></td></tr>
+          <tr><td>랜덤포레스트</td><td>2.451</td><td>2.668</td></tr>
+        </tbody>
+      </table></div>
+      <p>MAE는 작을수록 좋다. 선형회귀가 가장 작았지만 직전 3장 평균과의 차이는 약 4%다. 갑자기 튀는 값은 한 박자 늦게 따라가서, 수치 예측 대신 <b>이상 가능성 자체</b>를 예측하는 모델을 만들었다.</p>
+
+      <h3 id="s5-4">5-4. 연마 전 이상 경보</h3>
+      <p>이상은 연달아 나타난다. 직전 웨이퍼가 정상이면 다음이 이상일 비율은 10.3%, 직전이 이상이면 57.1%다. 그래서 아래 <b>네 가지 단서를 한꺼번에</b> 넣는다.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>단서</th><th>뜻</th></tr></thead>
+        <tbody>
+          <tr><td><code>DEV_lag1</code></td><td>직전 1장이 평소에서 얼마나 벗어났나</td></tr>
+          <tr><td><code>DEV_mean3</code></td><td>직전 3장이 평균 얼마나 벗어났나</td></tr>
+          <tr><td><code>ANOM_lag1</code></td><td>직전 1장이 이상이었나</td></tr>
+          <tr><td><code>ANOM_cnt5</code></td><td>직전 5장 중 이상이 몇 장이었나</td></tr>
+        </tbody>
+      </table></div>
+      <p>드레서 사용량을 더해도 Val AUC는 0.814로 같아서 넣지 않았다. 모델은 Val AUC가 가장 높고 단순한 <b>로지스틱 회귀</b>를 골랐다(AUC는 1에 가까울수록 이상과 정상을 잘 구분하고, 0.5는 동전 던지기 수준).</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>모델</th><th>Val AUC</th><th>Test AUC</th></tr></thead>
+        <tbody>
+          <tr><td><b>로지스틱 회귀</b></td><td><b>0.816</b></td><td>0.740</td></tr>
+          <tr><td>랜덤포레스트</td><td>0.814</td><td>0.743</td></tr>
+          <tr><td>XGBoost</td><td>0.793</td><td>0.738</td></tr>
+        </tbody>
+      </table></div>
+      <p>모델이 낸 이상 확률이 <b>29% 이상</b>이면 경보한다. 29%는 "놓침이 헛경보보다 10배 손해"라고 <b>가정</b>하고, Val에서 손해가 가장 작게 나온 값이다. 예를 들어 직전이 이상이고 최근 5장 중 2장이 이상이며 편차가 +6이면 확률은 0.75로 경보가 울린다.</p>
+
+      <h4 id="s5-4-1">시험 800장에서의 결과</h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th></th><th>경보 울림</th><th>경보 안 울림</th><th>합계</th></tr></thead>
+        <tbody>
+          <tr><td>실제 이상</td><td>68 (잘 잡음)</td><td>28 (놓침)</td><td>96</td></tr>
+          <tr><td>실제 정상</td><td>202 (헛경보)</td><td>502 (조용히 통과)</td><td>704</td></tr>
+          <tr><td>합계</td><td>270</td><td>530</td><td>800</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><b>재현율</b> 68 ÷ 96 = 71%: 이상 10장 중 7장을 미리 알렸다.</li>
+        <li><b>정밀도</b> 68 ÷ 270 = 25%: 경보 4번 중 1번이 진짜였다.</li>
+      </ul>
+
+      <h3 id="s5-5">5-5. 단순한 방법과 비교</h3>
+      <p>비용 = 놓친 수 × 10 + 헛경보 수. 작을수록 좋다. EWMA 관리도는 최근 값일수록 크게 반영한 평균이 크면 경보하는 방법이다.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>방법</th><th>재현율</th><th>정밀도</th><th>경보 비율</th><th>비용</th></tr></thead>
+        <tbody>
+          <tr><td>직전이 이상이면 경보</td><td>36.5%</td><td>36.5%</td><td>12.0%</td><td>671</td></tr>
+          <tr><td>EWMA 관리도</td><td>79.2%</td><td>20.3%</td><td>46.9%</td><td>499</td></tr>
+          <tr><td><b>로지스틱 회귀</b></td><td>70.8%</td><td>25.2%</td><td>33.8%</td><td><b>482</b></td></tr>
+        </tbody>
+      </table></div>
+      <p>EWMA와의 비용 차이는 약 3%로 크지 않다. 모델의 장점은 비슷한 수준으로 잡으면서 <b>경보 수를 줄이는 것</b>이다.</p>
+    </section>
+
+    <section>
+      <h2 id="s6">6. 추가 분석</h2>
+
+      <h3 id="s6-1">6-1. 드레서 교체 직후</h3>
+      <p>드레서 사용량 0~100(교체 직후)에서는 이상 비율이 30%로 전체(약 17%)의 약 2배이고, 제거율이 평소보다 약 7 높았다. 수명 말기(700~800)에는 평소보다 약 3 낮았다. 팀은 <b>교체 직후 약 100장을 집중 관리 구간</b>으로 두는 것이 유용하다고 봤다.</p>
+      <figure><img src="images/dresser-anomaly.png" width="1189" height="440" alt="드레서 사용량 구간별 이상 비율과 평균 편차" loading="lazy"><figcaption>드레서 사용량 구간별 이상 비율(막대)과 평균 편차(선) (출처: 팀 분석 노트북)</figcaption></figure>
+
+      <h3 id="s6-2">6-2. 센서를 더하면 나아지는가</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>넣은 정보</th><th>Test AUC (로지스틱 / 랜덤포레스트)</th></tr></thead>
+        <tbody>
+          <tr><td>연마 전 단서 4개</td><td>0.739 / 0.743</td></tr>
+          <tr><td>센서·소모품 46개만</td><td>0.437 / 0.547</td></tr>
+          <tr><td>둘 다</td><td>0.649 / 0.728</td></tr>
+        </tbody>
+      </table></div>
+      <p>센서만으로는 AUC가 약 0.5라 구별하지 못했고, 더해도 나아지지 않았다. 여기서 센서값은 <b>연마 전체(약 6분)를 요약한 값</b>이다.</p>
+      <p>이전 버전 노트북에서는 연마 시작 후 30초·60초·120초·전체로 끊어 직접 확인했는데, 센서만의 Test AUC는 0.44~0.53이었다. 지금 노트북에서는 이 확인과 처음 계획했던 "연마 중 2차 알람"이 빠져 있다. 챔버별 특징이나 시간에 따른 변화 모양은 확인하지 않았다.</p>
+
+      <h3 id="s6-3">6-3. 시험 구간에 적용해 보기</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>그룹</th><th>잡은 이상 / 실제 이상</th><th>경보 수</th></tr></thead>
+        <tbody>
+          <tr><td>A_1~3</td><td>9 / 14</td><td>43</td></tr>
+          <tr><td>A_4~6</td><td>27 / 38</td><td>103</td></tr>
+          <tr><td>B_4~6</td><td>32 / 44</td><td>124</td></tr>
+          <tr><td><b>합계</b></td><td><b>68 / 96</b></td><td><b>270</b></td></tr>
+        </tbody>
+      </table></div>
+      <figure><img src="images/alarm-test.png" width="1603" height="985" alt="그룹별 시험 구간의 정상 범위, 실제 이상, 경보 위치" loading="lazy"><figcaption>초록: 정상 범위, 빨간 원: 실제 이상, 주황 삼각형: 경보 (출처: 팀 분석 노트북)</figcaption></figure>
+      <ul>
+        <li>이상이 연달아 나타나는 구간은 대부분 미리 경보가 울렸다.</li>
+        <li>놓친 것은 주로 <b>연속 구간의 첫 번째 이상</b>이다.</li>
+        <li>헛경보는 주로 <b>이상 구간이 끝난 직후</b>에 생겼다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="s7">7. 결론과 한계</h2>
+      <h3 id="s7-1">7-1. 알게 된 것</h3>
+      <ol>
+        <li>웨이퍼 단위로 요약한 공정 변수만으로는 미래 제거율을 예측하기 어려웠다. 제거율 수준이 올라갔기 때문으로 해석한다.</li>
+        <li>가장 중요한 정보는 최근 웨이퍼의 실측 제거율이었다.</li>
+        <li>드레서 교체 직후에는 제거율이 높고 이상이 많았다.</li>
+        <li>모델은 단순한 방법보다 낫지만 차이는 크지 않았다.</li>
+      </ol>
+      <h3 id="s7-2">7-2. 한계</h3>
+      <ul>
+        <li>처음의 가상계측은 재는 횟수를 줄이려는 것이었지만, 지금 모델은 <b>직전 웨이퍼의 제거율을 이미 쟀다는 전제</b>가 필요하다.</li>
+        <li>이상은 실제 불량 기준이 아니다.</li>
+        <li>아무 신호 없이 갑자기 생기는 첫 이상은 잡기 어렵다.</li>
+        <li>놓침 : 헛경보 = 10 : 1은 가정이다.</li>
+        <li>센서는 웨이퍼 단위 요약값만 확인했다.</li>
+        <li>Test는 분석하면서 여러 번 본 데이터라, 완전히 새로운 데이터의 성능과 다를 수 있다.</li>
+      </ul>
+      <h3 id="s7-3">7-3. 이렇게 말한다</h3>
+      <blockquote>처음에는 장비 센서로 연마 중 이상을 알리려 했다. 웨이퍼 단위로 요약한 센서값으로는 구별이 어려워, 같은 그룹의 직전 웨이퍼 제거율을 보고 갈기 전에 경보하는 방식으로 바꿨다. 시험 구간에서 이상의 71%를 미리 알렸고, 경보 4번 중 1번이 실제 이상이었다.</blockquote>
+      <blockquote>센서로 예측이 불가능하다는 뜻은 아니다. 챔버별 값이나 시간에 따른 변화는 확인하지 못했다.</blockquote>
+    </section>
+
+    <section>
+      <h2 id="gloss">용어 정리표</h2>
+      <div class="search-row">
+        <input id="glossSearch" type="search" placeholder="용어 검색" aria-label="용어 검색" autocomplete="off">
+        <span id="glossCount" class="meta small"></span>
+      </div>
+      <div class="table-wrap"><table id="glossary" class="gloss">
+        <thead><tr><th>용어</th><th>의미</th></tr></thead>
+        <tbody>
+          <tr><td>CMP</td><td>화학적 기계적 연마. 웨이퍼 표면을 갈아 평평하게 하는 공정</td></tr>
+          <tr><td>제거율 (RR)</td><td>표면이 깎인 정도</td></tr>
+          <tr><td>드레서 (Dresser)</td><td>연마 패드 표면을 다시 거칠게 다듬는 부품</td></tr>
+          <tr><td>슬러리</td><td>연마액</td></tr>
+          <tr><td>모드 (그룹)</td><td>STAGE와 챔버 조합. A_1~3, A_4~6, B_4~6</td></tr>
+          <tr><td>act</td><td>작동 중. 0인 구간을 빼고 계산한 값</td></tr>
+          <tr><td>ON 비율</td><td>센서가 켜져 있던 시간의 비율</td></tr>
+          <tr><td>상관계수</td><td>두 값이 함께 움직이는 정도</td></tr>
+          <tr><td>랜덤포레스트</td><td>여러 결정나무의 답을 모아 맞히는 모델</td></tr>
+          <tr><td>퍼뮤테이션 중요도</td><td>변수 값을 섞었을 때 성적이 떨어지는 양</td></tr>
+          <tr><td>R²</td><td>예측 점수. 1이면 완벽, 음수면 평균으로 답하는 것보다 못함</td></tr>
+          <tr><td>MAE</td><td>평균적으로 빗나간 크기</td></tr>
+          <tr><td>drift</td><td>시간이 지나며 전체 수준이 서서히 변하는 것</td></tr>
+          <tr><td>MED</td><td>직전 200장 제거율의 중앙값(평소 수준)</td></tr>
+          <tr><td>DEV</td><td>제거율 − MED. 평소에서 벗어난 정도</td></tr>
+          <tr><td>P5~P95</td><td>아래 5%와 위 95% 지점 사이의 범위</td></tr>
+          <tr><td>AUC</td><td>이상과 정상을 구분하는 능력. 0.5는 동전 던지기, 1은 완벽</td></tr>
+          <tr><td>재현율</td><td>실제 이상 중 경보로 잡은 비율</td></tr>
+          <tr><td>정밀도</td><td>경보 중 실제 이상의 비율</td></tr>
+          <tr><td>EWMA</td><td>최근 값일수록 크게 반영하는 평균</td></tr>
+        </tbody>
+      </table></div>
+      <p id="glossEmpty" class="meta" hidden>검색 결과가 없습니다.</p>
+    </section>
+
+    <footer class="site-footer">
+      <p>데이터: PHM Society 2016 Data Challenge (CMP). 분석: 팀 프로젝트 노트북. 그래프는 팀 노트북의 출력이다.</p>
+      <p><span id="updatedAt"></span> · <a id="notionLink" href="#" target="_blank" rel="noopener" hidden>Notion 원본 보기</a> · <a href="../../index.html">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

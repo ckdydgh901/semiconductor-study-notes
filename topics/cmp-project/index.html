@@ -41,13 +41,16 @@
 
     <section>
       <h2 id="s0">0. 한눈에 보기</h2>
-      <div class="flow">
-        <span class="chip c2">1초 단위 센서 기록</span><span class="arrow">→</span>
-        <span class="chip c2">웨이퍼 1장 = 1줄로 요약</span><span class="arrow">→</span>
-        <span class="chip c2">변수 95개 → 46개</span><span class="arrow">→</span>
-        <span class="chip c1">공정 변수만으로는 미래 예측 어려움</span><span class="arrow">→</span>
-        <span class="chip c1">직전 웨이퍼 제거율 활용</span><span class="arrow">→</span>
-        <span class="chip c1">연마 전 경보</span>
+      <div class="toc-box">
+        <p><b>진행 순서</b></p>
+        <ol>
+          <li><b>센서 기록</b>: 연마하는 동안 1초마다 남은 값</li>
+          <li><b>요약</b>: 웨이퍼 1장을 1줄로 만든다</li>
+          <li><b>변수 정리</b>: 95개에서 46개로 줄인다</li>
+          <li><b>확인</b>: 공정 변수만으로는 미래 제거율을 맞히기 어려웠다</li>
+          <li><b>방향 전환</b>: 직전 웨이퍼의 제거율을 활용한다</li>
+          <li><b>결과</b>: 갈기 전에 이상을 경보한다</li>
+        </ol>
       </div>
       <p><b>처음 생각</b>: CMP로 웨이퍼를 연마하다가 문제가 생길 것 같으면, 장비의 센서값으로 경보를 보내자.</p>
       <p><b>확인한 것</b>: 웨이퍼 단위로 요약한 센서값만으로는 이상 웨이퍼를 거의 구별하지 못했다(Test AUC 약 0.5).</p>
@@ -190,13 +193,16 @@
       <figure><img src="images/split.png" width="1489" height="440" alt="드레서 사용량이 톱니 모양으로 늘었다가 교체 때 0이 되는 그래프" loading="lazy"><figcaption>드레서 사용량과 교체 시점. 이후 변수 제거·선정은 Train만 사용한다. (출처: 팀 분석 노트북)</figcaption></figure>
 
       <h3 id="s3-6">3-6. 필요 없는 변수 빼기 (95 → 46)</h3>
-      <div class="flow">
-        <span class="chip c2">95</span><span class="arrow">→</span>
-        <span class="chip c2">86 (값이 일정)</span><span class="arrow">→</span>
-        <span class="chip c2">62 (① 0 섞임)</span><span class="arrow">→</span>
-        <span class="chip c2">57 (② 같은 센서 중복)</span><span class="arrow">→</span>
-        <span class="chip c1">46 (③ 다른 센서 중복)</span>
-      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>단계</th><th>뺀 개수</th><th>남은 변수</th></tr></thead>
+        <tbody>
+          <tr><td>처음</td><td></td><td>95</td></tr>
+          <tr><td>값이 늘 같은 변수</td><td>9</td><td>86</td></tr>
+          <tr><td>① 0이 섞인 평균·표준편차</td><td>24</td><td>62</td></tr>
+          <tr><td>② 같은 센서 안의 중복</td><td>5</td><td>57</td></tr>
+          <tr><td>③ 다른 센서끼리의 중복</td><td>11</td><td><b>46</b></td></tr>
+        </tbody>
+      </table></div>
 
       <h4 id="s3-6-1">값이 늘 같은 변수</h4>
       <p>최솟값 변수 9개는 모든 웨이퍼에서 0이었다. 웨이퍼를 구별할 수 없으므로 제거했다.</p>

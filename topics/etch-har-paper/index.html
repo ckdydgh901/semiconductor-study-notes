@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>식각 논문 공부: 고종횡비</title>
-<meta name="description" content="Oehrlein et al. (2024) 플라즈마 식각 논문을 읽으며 정리한 고종횡비(HAR) 식각: DRAM·3D 낸드 구조, TSV, 펄스 플라즈마, 극저온 식각">
+<meta name="description" content="Oehrlein et al. (2024) 플라즈마 식각 논문을 읽으며 정리한 고종횡비(HAR) 식각: DRAM·3D NAND 구조, TSV, pulsed plasma, 극저온 식각">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -43,18 +43,18 @@
 
     <section>
       <h2 id="s1">1. 왜 고종횡비(HAR)가 중요한가</h2>
-      <figure><img src="images/fig22.png" width="1512" height="630" alt="로직·DRAM·플래시·패터닝의 이전 과제와 다음 과제" loading="lazy"><figcaption>Fig. 22 — 로직·DRAM·플래시·패터닝의 이전 과제 → 다음 과제 (출처: Oehrlein et al., J. Vac. Sci. Technol. B 42, 041501 (2024), CC BY 4.0)</figcaption></figure>
+      <figure><img src="images/fig22.png" width="1512" height="630" alt="Logic·DRAM·Flash·패터닝의 이전 과제와 다음 과제" loading="lazy"><figcaption>Fig. 22 — Logic·DRAM·Flash·패터닝의 이전 과제 → 다음 과제 (출처: Oehrlein et al., J. Vac. Sci. Technol. B 42, 041501 (2024), CC BY 4.0)</figcaption></figure>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- 결국 이 모든 게 집적화로부터 시작됐다.</p>
-        <p>- 평면 낸드는 셀을 점점 줄이다가, 가질 수 있는 전자 수와 인접 트랜지스터 사이 거리에서 물리적 한계를 마주해 3D로 올리게 됐다.</p>        <p>- DRAM은 셀 면적은 계속 줄지만 커패시터가 담아야 하는 전하량은 줄일 수 없어서, 커패시터가 점점 높아지고 종횡비가 커진다.</p>
-        <p>- 3D 낸드는 수백 층을 적층하고 그 높이만큼 식각해야 해서 문제가 생긴다.</p>
+        <p>- 평면 NAND는 셀을 점점 줄이다가, 가질 수 있는 전자 수와 인접 트랜지스터 사이 거리에서 물리적 한계를 마주해 3D로 올리게 됐다.</p>        <p>- DRAM은 셀 면적은 계속 줄지만 커패시터가 담아야 하는 전하량은 줄일 수 없어서, 커패시터가 점점 높아지고 종횡비가 커진다.</p>
+        <p>- 3D NAND는 수백 층을 적층하고 그 높이만큼 식각해야 해서 문제가 생긴다.</p>
         <p>- 그래서 둘을 잘 하려면 식각을 잘 해야 하고, 식각 공정에서 무엇이 중요한지 생각해 볼 필요가 있다.</p>
-        <p>- 2013년을 기준으로 상업적으로 3D 낸드로 넘어왔다고 볼 수 있다.</p>
+        <p>- 2013년을 기준으로 상업적으로 3D NAND로 넘어왔다고 볼 수 있다.</p>
       </div>
     </section>
 
     <section>
-      <h2 id="s2">2. 낸드의 0과 1 읽기, NAND와 NOR</h2>
+      <h2 id="s2">2. NAND의 0과 1 읽기, NAND와 NOR</h2>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- NAND와 NOR의 차이는 이름처럼 AND/OR, 즉 직렬과 병렬의 차이이고, 앞의 N은 NOT이다.</p>
         <p>- 전류가 흐르면 전하가 빠져나가 출력 전압이 낮아지고, 기준 전압보다 낮으면 0으로 읽는다. 전류가 흐르지 않으면 전하가 못 빠져나가 출력 전압이 높게 남고, 이걸 1로 읽는다.</p>
@@ -64,100 +64,100 @@
     </section>
 
     <section>
-      <h2 id="s3">3. 3D 낸드 구조</h2>
+      <h2 id="s3">3. 3D NAND 구조</h2>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- 더미 층 등을 빼면 기본적으로 SiO₂와 Si₃N₄ 층을 번갈아 쌓는다.</p>
-        <p>- 여기서 Si₃N₄는 나중에 텅스텐으로 교체될 층이다. 텅스텐은 컨트롤 게이트 역할을 하고, 그게 워드라인이다.</p>
-        <p>- 교체하기 전에 채널홀을 먼저 뚫는다. 채널홀 안의 SiN은 차지 트랩이다.</p>
-        <p>- 2D 평면 타입에서는 전하 저장을 폴리실리콘(플로팅 게이트)이 했는데, 3D에서는 SiN이 한다.</p>
-        <p>- 2D에서는 채널이 실리콘 기판 자체였는데, 3D에서는 기둥 안에 입힌 폴리실리콘이 채널이다.</p>
-        <p class="sub">[수정] 2D의 채널은 폴리실리콘이 아니라 <b>단결정 실리콘 기판</b>이다.</p>
-        <p class="sub">[수정] 뚫는 구멍은 "컨택홀"이 아니라 <b>채널홀</b>이다.</p>
+        <p>- 여기서 Si₃N₄는 나중에 텅스텐으로 교체될 층이다. 텅스텐은 control gate 역할을 하고, 그게 word line이다.</p>
+        <p>- 교체하기 전에 channel hole을 먼저 뚫는다. channel hole 안의 SiN은 charge trap이다.</p>
+        <p>- 2D 평면 타입에서는 전하 저장을 poly-Si(floating gate)가 했는데, 3D에서는 SiN이 한다.</p>
+        <p>- 2D에서는 channel이 실리콘 기판 자체였는데, 3D에서는 기둥 안에 입힌 poly-Si가 channel이다.</p>
+        <p class="sub">[수정] 2D의 channel은 poly-Si가 아니라 <b>단결정 실리콘 기판</b>이다.</p>
+        <p class="sub">[수정] 뚫는 구멍은 "contact hole"이 아니라 <b>channel hole</b>이다.</p>
         <p class="sub">[수정] 전하를 저장하는 SiN은 기둥 안에 따로 입힌 얇은 막이고, 층층이 쌓은 Si₃N₄(교체용)와는 다르다.</p>
       </div>
     </section>
 
     <section>
-      <h2 id="s4">4. TSV와 DRAM·낸드 식각의 차이</h2>
+      <h2 id="s4">4. TSV와 DRAM·NAND 식각의 차이</h2>
       <div class="note"><b>[사용자 노트 필기]</b>
-        <p>- HAR로 식각을 볼 때 DRAM·낸드와 TSV는 구분해야 한다. DRAM과 낸드는 묶이고, 나누는 이유는 깎는 대상이 다르고 그래서 공정도 달라지기 때문이다.</p>
-        <p>- TSV는 마이크로미터 스케일이고 종횡비가 10:1 안팎으로 덜 극단적이다. 실리콘을 뚫으며 보쉬 공정을 쓴다.</p>
-        <p>- DRAM 커패시터·낸드 채널홀은 SiO₂, Si₃N₄ 같은 절연체를 깎는다. 주로 CCP 타입이고, 극저온에서 HF 가스를 써서 수직으로 잘 깎이게 한다.</p>
+        <p>- HAR로 식각을 볼 때 DRAM·NAND와 TSV는 구분해야 한다. DRAM과 NAND는 묶이고, 나누는 이유는 깎는 대상이 다르고 그래서 공정도 달라지기 때문이다.</p>
+        <p>- TSV는 마이크로미터 스케일이고 종횡비가 10:1 안팎으로 덜 극단적이다. 실리콘을 뚫으며 Bosch 공정을 쓴다.</p>
+        <p>- DRAM 커패시터·NAND channel hole은 SiO₂, Si₃N₄ 같은 절연체를 깎는다. 주로 CCP 타입이고, 극저온에서 HF 가스를 써서 수직으로 잘 깎이게 한다.</p>
         <p class="sub">[수정] 절연막 고종횡비 식각은 ICP가 아니라 <b>주로 이중 주파수 CCP</b>다.</p>
-        <p class="sub">[수정] 극저온 HF 식각은 표준이라기보다, 3D 낸드처럼 아주 깊은 구멍에서 <b>새로 주목받는 방법</b>이다.</p>
+        <p class="sub">[수정] 극저온 HF 식각은 표준이라기보다, 3D NAND처럼 아주 깊은 구멍에서 <b>새로 주목받는 방법</b>이다.</p>
       </div>
     </section>
 
     <section>
-      <h2 id="s5">5. 펄스 플라즈마</h2>
+      <h2 id="s5">5. Pulsed plasma</h2>
       <div class="note"><b>[사용자 노트 필기]</b>
-        <p>- 양이온의 물리적 식각에서는 전하가 쌓일 수 있고, 어떻게 쌓이느냐에 따라 보잉이나 트위스팅(한쪽으로 휘어 들어감)이 생긴다.</p>
-        <p>- 펄스 플라즈마는 플라즈마를 잠깐씩 멈춰서, 쌓인 전하가 중성화될 시간을 벌어 준다.</p>
+        <p>- 양이온의 물리적 식각에서는 전하가 쌓일 수 있고, 어떻게 쌓이느냐에 따라 bowing이나 twisting(한쪽으로 휘어 들어감)이 생긴다.</p>
+        <p>- Pulsed plasma는 플라즈마를 잠깐씩 멈춰서, 쌓인 전하가 중성화될 시간을 벌어 준다.</p>
         <p class="sub">[보충] 전력이 꺼진 동안 전자 온도가 떨어지면서 전자나 음이온이 구멍 바닥까지 들어가 쌓인 양전하를 중화한다.</p>
-        <p>- 펄스 플라즈마와 저온 식각은 바라보는 관점이 다르다.</p>
-        <p class="sub">[보충] 펄스는 "이온이 어디로 가느냐"(전하), 저온 식각은 "닿은 곳에서 얼마나 잘 깎이느냐"(표면 화학)이다.</p>
+        <p>- Pulsed plasma와 저온 식각은 바라보는 관점이 다르다.</p>
+        <p class="sub">[보충] pulsed plasma는 "이온이 어디로 가느냐"(전하), 저온 식각은 "닿은 곳에서 얼마나 잘 깎이느냐"(표면 화학)이다.</p>
       </div>
     </section>
 
     <section>
       <h2 id="s6">6. 장비 3사의 관점</h2>
       <div class="note"><b>[사용자 노트 필기]</b>
-        <p>- Applied Materials는 RF 펄싱, Lam Research는 펄스 플라즈마와 저온 식각, TEL은 극저온 식각 이야기를 했다.</p>
+        <p>- Applied Materials는 RF pulsing, Lam Research는 pulsed plasma와 저온 식각, TEL은 극저온 식각 이야기를 했다.</p>
         <p>- CCP는 구멍을 뚫을 때(이온을 세게) 주로 쓰고, ICP는 플라즈마 밀도를 높이고 더 정밀하게 제어하고 싶을 때 쓴다고 이해했다.</p>
-        <p class="sub">[보충] ICP는 주로 실리콘·도체 식각(게이트, 핀, STI, 금속, TSV 보쉬)에 쓴다.</p>
+        <p class="sub">[보충] ICP는 주로 실리콘·도체 식각(게이트, 핀, STI, 금속, TSV Bosch)에 쓴다.</p>
       </div>
     </section>
 
     <section>
-      <h2 id="s7">7. 다마신, TSV, HBM, 하이브리드 본딩</h2>
+      <h2 id="s7">7. Damascene, TSV, HBM, hybrid bonding</h2>
       <div class="note"><b>[사용자 노트 필기]</b>
-        <p>- 칩 안의 구리 배선은 다마신 공정이다. 확산 방지막과 접착층을 깔고, 구리 시드층을 PVD로 깐 뒤 전해도금으로 채우고, 위에 노출된 구리는 CMP로 간다.</p>
+        <p>- 칩 안의 구리 배선은 Damascene 공정이다. 확산 방지막과 접착층을 깔고, 구리 시드층을 PVD로 깐 뒤 전해도금으로 채우고, 위에 노출된 구리는 CMP로 간다.</p>
         <p>- TSV는 칩 하나를 관통하는 구리를 만드는 것이고, HBM에서 쓰인다.</p>
-        <p>- 그렇게 만든 칩을 쌓아 HBM을 만든다. 원래는 범프로 연결하는데, 구리와 절연막을 직접 맞붙이는 하이브리드 본딩은 더 높이 쌓기 위한 차세대 방법이다.</p>
+        <p>- 그렇게 만든 칩을 쌓아 HBM을 만든다. 원래는 bump로 연결하는데, 구리와 절연막을 직접 맞붙이는 hybrid bonding은 더 높이 쌓기 위한 차세대 방법이다.</p>
         <p class="sub">[수정] Ta와 TaN의 역할: <b>TaN이 확산 방지막</b>(절연막에 잘 붙음), 그 위의 <b>Ta가 구리 접착</b>을 돕는다.</p>
-        <p class="sub">[수정] 다마신은 절연막에 <b>홈을 먼저 판 뒤</b> 위 순서로 채운다. TSV 구리도 거의 같은 순서다(절연 산화막 → 방지막 → 시드 → 도금 → CMP → 웨이퍼 뒷면 연마로 구리 노출).</p>
-        <p class="sub">[보충] 구리 전해도금은 TSV만이 아니라 다마신 배선에서도 쓰는 기본 공정이다.</p>
+        <p class="sub">[수정] Damascene은 절연막에 <b>홈을 먼저 판 뒤</b> 위 순서로 채운다. TSV 구리도 거의 같은 순서다(절연 산화막 → 방지막 → 시드 → 도금 → CMP → 웨이퍼 뒷면 연마로 구리 노출).</p>
+        <p class="sub">[보충] 구리 전해도금은 TSV만이 아니라 Damascene 배선에서도 쓰는 기본 공정이다.</p>
       </div>
     </section>
 
     <div class="part-banner" id="part2">PART 2 — Claude의 설명 (질문과 답)</div>
 
     <section>
-      <h2 id="s8">8. 낸드와 DRAM</h2>
+      <h2 id="s8">8. NAND와 DRAM</h2>
       <div class="note qa"><b>[질문 노트]</b>
-        <p class="q">Q. 3D 낸드는 왜 등장했나?</p>
-        <p>A. 평면 낸드는 셀을 줄여 용량을 늘리다가 15nm 근처에서 한계를 만났다(확인 필요). 저장 전자가 몇십 개 수준으로 줄고, 터널 산화막은 더 얇게 못 하고, 이웃 셀 간섭이 커졌다. 그래서 위로 쌓는 쪽으로 갔다. 2013년 삼성이 24층 V낸드(Vertical NAND)를 처음 양산했다.</p>
+        <p class="q">Q. 3D NAND는 왜 등장했나?</p>
+        <p>A. 평면 NAND는 셀을 줄여 용량을 늘리다가 15nm 근처에서 한계를 만났다(확인 필요). 저장 전자가 몇십 개 수준으로 줄고, 터널 산화막은 더 얇게 못 하고, 이웃 셀 간섭이 커졌다. 그래서 위로 쌓는 쪽으로 갔다. 2013년 삼성이 24층 V-NAND(Vertical NAND)를 처음 양산했다.</p>
         <p class="q">Q. 요즘은 몇 층인가?</p>
         <p>A. 논문(2024)은 400층을 넘었다고 적었다. 회사별 최신 양산 단수와 900층 보도 등은 확인 필요.</p>
-        <p class="q">Q. 낸드에서 특정 셀은 어떻게 읽나?</p>
-        <p>A. 읽을 셀에만 "읽기 전압"을 걸고, 같은 줄의 나머지 셀에는 저장값과 상관없이 켜지는 높은 "통과 전압"을 건다. 읽기 전압에서 켜지느냐로 그 셀에 전자가 있는지 안다. 노어는 셀이 병렬이라 읽을 셀만 선택한다. 메모리에서 "읽는다"는 전자가 갇혀 있는지를 전류로 확인해 0/1로 바꾸는 것이다.</p>
+        <p class="q">Q. NAND에서 특정 셀은 어떻게 읽나?</p>
+        <p>A. 읽을 셀에만 "읽기 전압"을 걸고, 같은 줄의 나머지 셀에는 저장값과 상관없이 켜지는 높은 "통과 전압"을 건다. 읽기 전압에서 켜지느냐로 그 셀에 전자가 있는지 안다. NOR는 셀이 병렬이라 읽을 셀만 선택한다. 메모리에서 "읽는다"는 전자가 갇혀 있는지를 전류로 확인해 0/1로 바꾸는 것이다.</p>
         <p class="q">Q. NAND·NOR 이름은 왜 그런가?</p>
-        <p>A. 셀이 직렬로 묶인 모양이 NAND 게이트, 병렬이 NOR 게이트를 닮았다. 직렬은 전부 켜져야, 병렬은 하나만 켜져도 흐른다. 노어 플래시는 읽기가 빨라 펌웨어 등에 지금도 쓴다.</p>
-        <p class="q">Q. DRAM과 낸드의 차이, DDR은?</p>
-        <p>A. DRAM은 셀마다 트랜지스터 1개와 커패시터 1개, 휘발성이고 리프레시가 필요하다. 낸드는 비휘발성이고 직렬 줄이라 고집적이다. LPDDR·GDDR·HBM은 DRAM, SSD·USB·SD카드는 낸드다. DDR(Double Data Rate)은 클럭이 올라갈 때와 내려갈 때 모두 데이터를 보낸다. 클럭은 박자 신호이고 데이터 선과 따로 있다.</p>
+        <p>A. 셀이 직렬로 묶인 모양이 NAND 게이트, 병렬이 NOR 게이트를 닮았다. 직렬은 전부 켜져야, 병렬은 하나만 켜져도 흐른다. NOR flash는 읽기가 빨라 펌웨어 등에 지금도 쓴다.</p>
+        <p class="q">Q. DRAM과 NAND의 차이, DDR은?</p>
+        <p>A. DRAM은 셀마다 트랜지스터 1개와 커패시터 1개, 휘발성이고 리프레시가 필요하다. NAND는 비휘발성이고 직렬 줄이라 고집적이다. LPDDR·GDDR·HBM은 DRAM, SSD·USB·SD카드는 NAND다. DDR(Double Data Rate)은 클럭이 올라갈 때와 내려갈 때 모두 데이터를 보낸다. 클럭은 박자 신호이고 데이터 선과 따로 있다.</p>
       </div>
     </section>
 
     <section>
-      <h2 id="s9">9. 3D 낸드 만들기</h2>
+      <h2 id="s9">9. 3D NAND 만들기</h2>
       <div class="note qa"><b>[질문 노트]</b>
         <p class="q">Q. 질화막을 빼면 산화막 층은 어떻게 버티나?</p>
-        <p>A. 이미 채워 둔 채널홀 기둥들이 층을 붙잡는다. 지지용 더미 기둥을 따로 뚫기도 한다. 질화막은 옆에 판 긴 홈(slit)으로 인산을 넣어 골라 녹이고, 빈자리에 텅스텐을 채운다.</p>
-        <p class="q">Q. 채널홀은 무엇으로 채우나?</p>
-        <p>A. 바깥에서 안으로 차단 산화막 → 전하 트랩 질화막(SiN) → 터널 산화막 → 폴리실리콘 채널 → 가운데 산화막.</p>
+        <p>A. 이미 채워 둔 channel hole 기둥들이 층을 붙잡는다. 지지용 더미 기둥을 따로 뚫기도 한다. 질화막은 옆에 판 긴 홈(slit)으로 인산을 넣어 골라 녹이고, 빈자리에 텅스텐을 채운다.</p>
+        <p class="q">Q. channel hole은 무엇으로 채우나?</p>
+        <p>A. 바깥에서 안으로 차단 산화막 → charge trap 질화막(SiN) → 터널 산화막 → poly-Si channel → 가운데 산화막.</p>
         <p class="q">Q. 왜 처음부터 텅스텐을 쌓지 않나?</p>
         <p>A. 금속/산화막 더미는 깊게 식각하기 어렵다. 산화막/질화막으로 쌓아 뚫은 뒤 질화막만 금속으로 바꾼다.</p>
-        <p class="q">Q. 금속에서 절연막 저장(차지 트랩)으로 바꾼 것은 큰 변화인가?</p>
-        <p>A. 그렇다. 절연체는 전자가 제자리에 붙들려 있어 수직 적층에 유리하다. 삼성은 3D 낸드부터, 마이크론은 176단 무렵부터 차지 트랩으로 알려져 있다(확인 필요).</p>
+        <p class="q">Q. 금속에서 절연막 저장(charge trap)으로 바꾼 것은 큰 변화인가?</p>
+        <p>A. 그렇다. 절연체는 전자가 제자리에 붙들려 있어 수직 적층에 유리하다. 삼성은 3D NAND부터, 마이크론은 176단 무렵부터 charge trap으로 알려져 있다(확인 필요).</p>
       </div>
     </section>
 
     <section>
       <h2 id="s10">10. 고종횡비 식각 방법</h2>
-      <figure><img src="images/fig34.png" width="1260" height="813" alt="400층 넘는 산화막/질화막에 뚫은 채널홀 SEM과 극저온 식각 원리" loading="lazy"><figcaption>Fig. 34 — 400층 넘는 산화막/질화막에 뚫은 채널홀 SEM과 극저온 식각 원리 (출처: Oehrlein et al., J. Vac. Sci. Technol. B 42, 041501 (2024), CC BY 4.0. (a)·(c)·(e)는 Kihara et al., 2023 IEEE Symposium on VLSI Technology and Circuits에서 허가받아 실은 것, © 2023 The Japan Society of Applied Physics)</figcaption></figure>
+      <figure><img src="images/fig34.png" width="1260" height="813" alt="400층 넘는 산화막/질화막에 뚫은 channel hole SEM과 극저온 식각 원리" loading="lazy"><figcaption>Fig. 34 — 400층 넘는 산화막/질화막에 뚫은 channel hole SEM과 극저온 식각 원리 (출처: Oehrlein et al., J. Vac. Sci. Technol. B 42, 041501 (2024), CC BY 4.0. (a)·(c)·(e)는 Kihara et al., 2023 IEEE Symposium on VLSI Technology and Circuits에서 허가받아 실은 것, © 2023 The Japan Society of Applied Physics)</figcaption></figure>
       <figure><img src="images/fig03.png" width="720" height="450" alt="종횡비에 따른 식각 속도: 기존 식각과 극저온 1·2세대" loading="lazy"><figcaption>Fig. 3 — 종횡비에 따른 식각 속도: 기존 vs 극저온 1·2세대 (출처: Oehrlein et al., J. Vac. Sci. Technol. B 42, 041501 (2024), CC BY 4.0)</figcaption></figure>
       <div class="note qa"><b>[질문 노트]</b>
-        <p class="q">Q. Fig. 34의 구멍은 보쉬로 뚫었나?</p>
+        <p class="q">Q. Fig. 34의 구멍은 Bosch로 뚫었나?</p>
         <p>A. 아니다. 산화막/질화막(ONON) 적층을 HF·H₂O·PF₃ 가스의 극저온 식각(−70 °C까지)으로 뚫은 것이다. 깊이 10 μm, 지름 100 nm, 400층 이상.</p>
         <p class="q">Q. 극저온 식각은 왜 유리한가?</p>
         <p>A. 낮은 온도에서 HF와 H₂O가 표면에 잘 흡착해 바닥의 반응이 빨라진다. 옆벽은 보호층이 생겨 덜 깎인다. PF₃를 넣으면 식각 속도가 올라간다. 논문 A절: 종횡비 약 60:1에서 식각 시간이 약 50% 줄었다.</p>
@@ -172,9 +172,9 @@
       <h2 id="s11">11. 장비 3사의 고민</h2>
       <div class="note qa"><b>[질문 노트]</b>
         <p class="q">Q. 장비 3사는 무엇을 고민하나? (논문 G·H·I절)</p>
-        <p>A. Applied Materials: 수많은 단계와 RF 펄싱으로 복잡해진 레시피의 정밀 제어. Lam: 선택비·형상·균일도·생산성이라는 오래된 과제에 요구 정밀도가 훨씬 높아짐, 펄스·파형 조절·저온 식각. TEL: EUV 패터닝(가로), 고종횡비(세로, 극저온 식각), TSV 등 3D 집적.</p>
-        <p class="q">Q. 펄스 플라즈마와 저온 식각은 회사마다 다른가?</p>
-        <p>A. Lam은 저온 식각을 HAR 해결 수단 중 하나로, TEL은 3D 낸드 깊은 구멍의 유망한 방법으로 강조한다. 온도·가스의 회사별 비교는 읽은 범위에 없었다.</p>
+        <p>A. Applied Materials: 수많은 단계와 RF pulsing으로 복잡해진 레시피의 정밀 제어. Lam: 선택비·형상·균일도·생산성이라는 오래된 과제에 요구 정밀도가 훨씬 높아짐, pulsing·파형 조절·저온 식각. TEL: EUV 패터닝(가로), 고종횡비(세로, 극저온 식각), TSV 등 3D 집적.</p>
+        <p class="q">Q. pulsed plasma와 저온 식각은 회사마다 다른가?</p>
+        <p>A. Lam은 저온 식각을 HAR 해결 수단 중 하나로, TEL은 3D NAND 깊은 구멍의 유망한 방법으로 강조한다. 온도·가스의 회사별 비교는 읽은 범위에 없었다.</p>
       </div>
     </section>
 

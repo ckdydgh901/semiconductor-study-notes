@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>식각 장비 특허 비교: ICP</title>
+<meta name="description" content="ICD·삼성전자·Lam Research·Tokyo Electron·Applied Materials의 ICP 특허 도면 비교와 IMN 정리">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-topic="etch-patents">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="주제"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">식각 특허: ICP</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+
+    <header class="cover">
+      <h1>식각 장비 특허 비교: ICP</h1>
+      <p class="meta">2026-12-26 공부. ICD의 자화된 ICP 특허에서 시작해 삼성전자, Lam Research, Tokyo Electron, Applied Materials의 ICP 특허 도면을 비교했다.</p>
+      <div class="callout"><b>안내</b>: 회사마다 특허 하나씩 고른 예시이며, 그 회사의 모든 장비가 이 구조라는 뜻은 아니다. Lam·Tokyo Electron·Applied Materials는 도면 위주로 확인했고 본문은 다 읽지 않았다.</div>
+    </header>
+
+    <section>
+      <h2 id="s1">1. ICP 장비의 공통 뼈대</h2>
+      <ul><li>chamber 위 antenna coil에 Source RF를 걸어 유전체 창(dielectric window)을 통해 plasma를 만든다.</li><li>wafer를 받치는 chuck에 Bias RF를 걸어 ion 에너지를 조절한다.</li><li>RF 전원과 장비 사이에는 IMN(Impedance Matching Network)이 들어간다.</li><li>pump로 배기해 낮은 압력을 유지한다.</li></ul>
+    </section>
+
+    <section>
+      <h2 id="s2">2. ICD 특허: 자화된 ICP</h2>
+      <p>(주)아이씨디 「자화된 유도 결합 플라즈마 처리 장치」 — <a href="https://patents.google.com/patent/KR20260100622A/ko" target="_blank" rel="noopener">KR20260100622A</a>, 그림은 국제 공개본 <a href="https://patents.google.com/patent/WO2024210336A1/en" target="_blank" rel="noopener">WO2024210336A1</a>의 도 2.</p><ul><li>antenna coil(112) + Source RF(118), Bias RF(154)는 기존 ICP와 같다.</li><li>chamber 둘레에 전자석을 더했다. 정방향(122, 124), 역방향(130), 보조(140).</li><li>coil이 보낸 전자기파가 약한 자기장 속에서 <b class="k">R-wave</b>가 된다. 전기장이 electron이 도는 방향과 같이 돌면서 계속 밀어 주어, 저압에서도 고밀도 plasma를 유지한다.</li><li>wafer 근처 자기장을 거의 0으로 만들어 R-wave를 반사시켜 회로 손상을 줄인다. 반사된 파동은 다시 plasma 가열에 쓰인다.</li><li>온도 관련으로는 antenna coil을 냉매로 식힌다는 내용만 있다.</li></ul>
+    </section>
+
+    <section>
+      <h2 id="s3">3. 삼성전자 특허: 일반 ICP</h2>
+      <p>「ICP를 이용한 식각 장치」 — <a href="https://patents.google.com/patent/KR20150140936A/ko" target="_blank" rel="noopener">KR20150140936A</a> (상태: 취하)</p><figure><img src="images/samsung.png" width="1288" height="946" alt="삼성전자 ICP 식각 장치 특허 도 1" loading="lazy"><figcaption>도 1 — ICP 식각 장치 단면, 세로 도면을 바로 세움 (출처: 삼성전자, KR20150140936A)</figcaption></figure><ul><li>Source RF(190) → IMN(192) → antenna(140), Bias RF(195) → IMN(197) → chuck(120).</li><li>유전체 창(160)이 shower head 역할을 해서 중앙(172)과 가장자리(174)의 gas 유량을 따로 조절한다(155).</li><li>chuck 안에 heater(130)가 있다. ICD의 130(역방향 전자석)과는 다른 부품이다.</li></ul>
+    </section>
+
+    <section>
+      <h2 id="s4">4. 장비 3사의 ICP 특허</h2>
+    </section>
+
+    <section>
+      <h3 id="s4-1">4-1. Lam Research</h3>
+      <p><a href="https://patents.google.com/patent/US10734195B2/en" target="_blank" rel="noopener">US10734195B2</a>의 FIG. 1</p><ul><li>Lam은 ICP를 TCP(Transformer Coupled Plasma)라고 부른다.</li><li>위: RF source(12) → pulsing circuit(14) → tuning circuit(13) → coil(16). 아래: bias matching circuit(52) → substrate support(32).</li><li>substrate support에 heater/cooler(64)가 연결되어 있다.</li></ul>
+    </section>
+
+    <section>
+      <h3 id="s4-2">4-2. Tokyo Electron</h3>
+      <p><a href="https://patents.google.com/patent/US10020167B2/en" target="_blank" rel="noopener">US10020167B2</a>의 FIG. 1</p><ul><li>위: matching device(66) → coil(84), 유전체 창(52). 아래: matching device(32) → chuck.</li><li>chuck 안 냉각수(cw)와 wafer 뒷면 He(50)가 함께 그려져 있다.</li></ul>
+    </section>
+
+    <section>
+      <h3 id="s4-3">4-3. Applied Materials</h3>
+      <p><a href="https://patents.google.com/patent/US8974684B2/en" target="_blank" rel="noopener">US8974684B2</a>의 FIG. 1</p><ul><li>위: RF source(108) → match network(114) → 안쪽 coil(110)·바깥 coil(112). 아래: RF(122) → match network(124) → wafer 받침(116).</li><li>He source(148)가 wafer 받침에 연결되어 있다.</li></ul>
+    </section>
+
+    <section>
+      <h2 id="s5">5. 비교표</h2>
+      <div class="table-wrap"><table><thead><tr><th>특허</th><th>Source 쪽 matching</th><th>Bias 쪽 matching</th><th>특징</th></tr></thead><tbody><tr><td>ICD</td><td>116</td><td>156</td><td>전자석으로 R-wave 사용</td></tr><tr><td>삼성전자</td><td>192</td><td>197</td><td>유전체 창이 shower head</td></tr><tr><td>Lam Research</td><td>13 (tuning circuit)</td><td>52</td><td>pulsing circuit</td></tr><tr><td>Tokyo Electron</td><td>66</td><td>32</td><td>coil 전류를 capacitance로 조절(82)</td></tr><tr><td>Applied Materials</td><td>114</td><td>124</td><td>안쪽·바깥 coil</td></tr></tbody></table></div>
+    </section>
+
+    <section>
+      <h2 id="s6">6. 질문과 답</h2>
+      <div class="note qa"><b>[질문 노트]</b><p class="q">Q. 임피던스(impedance)란?</p><p>A. RF 같은 교류가 흐를 때 흐름을 방해하는 정도다. 저항뿐 아니라 coil과 capacitor 성분까지 합친 값이다.</p><p class="q">Q. IMN은 무엇을 하나?</p><p>A. RF 전원은 보통 50Ω 상대에게 전력을 제대로 보내는데, plasma 쪽 임피던스는 다르고 계속 바뀐다. IMN은 가변 capacitor 등으로 이를 맞춰, 전력이 전원 쪽으로 반사되지 않게 한다. 주파수를 살짝 바꿔 맞추는 방식도 쓴다(특허 밖 설명).</p><p class="q">Q. 위아래 IMN의 역할은 같은가?</p><p>A. 임피던스를 맞추는 일은 같다. Source 쪽 전력은 coil로 가서 plasma를 만들고, Bias 쪽 전력은 wafer 전극에 걸려 ion을 가속한다.</p><p class="q">Q. wafer는 왜 식혀야 하나?</p><p>A. plasma 식각 중 ion 충돌로 열을 받는다. 보통 chuck의 냉각수와 wafer 뒷면의 He gas로 온도를 조절한다(특허 밖 일반 설명).</p><p class="q">Q. ICD 특허는 기존 ICP와 무엇이 다른가?</p><p>A. coil로 plasma를 만드는 것은 같고, chamber 둘레의 전자석으로 약한 자기장을 걸어 R-wave를 형성하는 것이 다르다.</p></div>
+    </section>
+
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

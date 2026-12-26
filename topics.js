@@ -470,6 +470,18 @@ window.SITE = {
       notion: "https://app.notion.com/p/4426b8b7c6bb817eb7b0dfb8140bf27c"
     },
     {
+      id: "etch-patents",
+      area: "study",
+      title: "식각 장비 특허 비교: ICP",
+      short: "식각 특허",
+      category: "특허",
+      summary: "ICD·삼성전자·Lam Research·Tokyo Electron·Applied Materials의 ICP 특허 도면 비교: IMN, R-wave, wafer 냉각.",
+      tags: ["특허","ICP","IMN","임피던스 매칭","Source RF","Bias RF","R-wave","MICP","TCP","ICD","Lam Research","Tokyo Electron","Applied Materials"],
+      date: "2026-12-26",
+      updated: "2026-12-26",
+      notion: "https://app.notion.com/p/4426b8b7c6bb81f48e64ffb4999ed26d"
+    },
+    {
       id: "notes-qa",
       area: "notes",
       title: "반도체 정리노트 Q&A 연습",

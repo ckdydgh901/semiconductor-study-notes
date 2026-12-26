@@ -466,7 +466,8 @@ window.SITE = {
       summary: "Oehrlein et al. (2024) 플라즈마 식각 논문으로 공부한 고종횡비 식각: DRAM·3D 낸드 구조, TSV, 펄스 플라즈마, 극저온 식각.",
       tags: ["고종횡비","HAR","3D NAND","DRAM","TSV","펄스 플라즈마","극저온 식각","CCP","ICP","채널홀","논문"],
       date: "2026-12-26",
-      updated: "2026-12-26"
+      updated: "2026-12-26",
+      notion: "https://app.notion.com/p/4426b8b7c6bb817eb7b0dfb8140bf27c"
     },
     {
       id: "notes-qa",

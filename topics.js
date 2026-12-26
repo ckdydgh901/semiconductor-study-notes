@@ -458,6 +458,17 @@ window.SITE = {
       notion: "https://app.notion.com/p/41f6b8b7c6bb80a4abf8c1a68d1d3576"
     },
     {
+      id: "etch-har-paper",
+      area: "study",
+      title: "식각 논문 공부: 고종횡비",
+      short: "식각 논문",
+      category: "논문",
+      summary: "Oehrlein et al. (2024) 플라즈마 식각 논문으로 공부한 고종횡비 식각: DRAM·3D 낸드 구조, TSV, 펄스 플라즈마, 극저온 식각.",
+      tags: ["고종횡비","HAR","3D NAND","DRAM","TSV","펄스 플라즈마","극저온 식각","CCP","ICP","채널홀","논문"],
+      date: "2026-12-26",
+      updated: "2026-12-26"
+    },
+    {
       id: "notes-qa",
       area: "notes",
       title: "반도체 정리노트 Q&A 연습",

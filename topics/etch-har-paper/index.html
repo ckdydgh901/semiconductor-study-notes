@@ -135,6 +135,10 @@
         <p>A. 셀이 직렬로 묶인 모양이 NAND 게이트, 병렬이 NOR 게이트를 닮았다. 직렬은 전부 켜져야, 병렬은 하나만 켜져도 흐른다. NOR flash는 읽기가 빨라 펌웨어 등에 지금도 쓴다.</p>
         <p class="q">Q. DRAM과 NAND의 차이, DDR은?</p>
         <p>A. DRAM은 셀마다 트랜지스터 1개와 커패시터 1개, 휘발성이고 리프레시가 필요하다. NAND는 비휘발성이고 직렬 줄이라 고집적이다. LPDDR·GDDR·HBM은 DRAM, SSD·USB·SD카드는 NAND다. DDR(Double Data Rate)은 클럭이 올라갈 때와 내려갈 때 모두 데이터를 보낸다. 클럭은 박자 신호이고 데이터 선과 따로 있다.</p>
+        <p class="q">Q. NAND가 NOR보다 고집적인 이유는? (논문 밖 설명)</p>
+        <p>A. 직렬과 병렬의 차이다. NAND는 셀 transistor를 source와 drain끼리 줄줄이 이은 한 줄(string)이 끝에서 contact 하나로 bit line에 연결되고, 반대쪽 끝은 source line에 연결된다. 그래서 셀 사이에는 contact가 필요 없다. NOR는 셀이 병렬이라 셀마다 bit line에 직접 연결해야 해서(이웃한 두 셀이 하나를 나눠 쓴다) contact가 많고, 그 자리만큼 셀이 커진다. 셀 면적은 평면 기준으로 NAND가 약 4F², NOR가 약 10F²다. NOR도 bit line은 여러 셀이 같이 쓰므로, 차이는 bit line 개수가 아니라 contact 수다.</p>
+        <p class="q">Q. contact와 string은 무엇인가? (논문 밖 설명)</p>
+        <p>A. contact는 위쪽 금속 배선인 bit line과 transistor의 drain을 잇는 세로 금속 plug다. string은 NAND에서 셀 transistor 여러 개를 직렬로 이은 한 줄이고, 양 끝에 선택 transistor(select transistor)가 붙는다.</p>
       </div>
     </section>
 

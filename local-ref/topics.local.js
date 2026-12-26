@@ -1,7 +1,7 @@
 /* 반도체 자료 영역과 주제 목록 (ref 주제는 여기에서 관리한다). */
 window.SITE.areas.push({
       id: "ref",
-      name: "반도체 자료",
+      name: "반도체 업체 기술 자료",
       desc: "업체 기술 자료(MicroChemicals Application Notes)를 다시 정리한 lithography 노트, 공정 순서대로"
     });
 window.SITE.topics.push(

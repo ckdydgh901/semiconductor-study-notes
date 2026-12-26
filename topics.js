@@ -38,6 +38,16 @@ window.SITE = {
       desc: "Word 등으로 따로 정리한 반도체 질문·답변 노트와 연습 (더인 교육 내용만 담지 않는 모음)"
     },
     {
+      id: "paper",
+      name: "논문",
+      desc: "반도체 논문을 읽으며 공부한 기록"
+    },
+    {
+      id: "patent",
+      name: "특허",
+      desc: "장비·공정 특허 도면을 이론과 연결해 공부한 기록"
+    },
+    {
       id: "project",
       name: "프로젝트",
       desc: "교육·과제에서 진행한 데이터 분석 프로젝트를 이해하면서 정리한 기록"
@@ -459,7 +469,7 @@ window.SITE = {
     },
     {
       id: "etch-har-paper",
-      area: "study",
+      area: "paper",
       title: "식각 논문 공부: 고종횡비",
       short: "식각 논문",
       category: "논문",
@@ -471,7 +481,7 @@ window.SITE = {
     },
     {
       id: "etch-patents",
-      area: "study",
+      area: "patent",
       title: "식각 장비 특허 비교: ICP",
       short: "식각 특허",
       category: "특허",

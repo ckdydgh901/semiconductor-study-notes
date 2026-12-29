@@ -532,8 +532,8 @@ window.SITE = {
       title: "면접 후기",
       short: "면접 후기",
       category: "면접",
-      summary: "면접 후기와 피드백 정리 (준비 중)",
-      tags: ["면접","후기"],
+      summary: "ICD 1차·2차 면접 후기와 피드백 정리",
+      tags: ["면접","후기","ICD"],
       updated: "2026-12-29"
     },
     {

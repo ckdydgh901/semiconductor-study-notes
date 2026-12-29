@@ -53,6 +53,11 @@ window.SITE = {
       desc: "교육·과제에서 진행한 데이터 분석 프로젝트를 이해하면서 정리한 기록"
     },
     {
+      id: "interview",
+      name: "면접",
+      desc: "면접을 준비한 내용과 면접 후기"
+    },
+    {
       id: "advice",
       name: "현직자 조언 & 생각 정리",
       desc: "현직자님의 조언과 내가 정리한 생각을 모아 두는 곳. 노션에서 발췌한 내용은 아래에 출처 링크를 달아 원본으로 바로 이동"
@@ -510,6 +515,26 @@ window.SITE = {
       summary: "더인 교육의 숙제, 토론 등 과제 내용을 한 곳에 모아 두는 페이지. ①반도체의 역사(반도체 개론 5pg) ②Particle이 미치는 영향(반도체 개론 111pg, 정답 슬라이드 포함) ③SiO₂ 성장은 Si/SiO₂ 계면에서 발생하는 이유(8대공정 1 교재 29pg) ④SiO₂ 두께-시간 그래프(교재 56pg) ⑤산화공정이란? 5분 발표 준비(대본 포함) ⑥조별과제: FLASH MEMORY의 동작원리(Program/Erase) 발표 내용·대본.",
       tags: ["더인 교육", "과제", "숙제", "토론", "반도체 역사", "트랜지스터", "VLSI", "SoC", "TSMC", "엘피다", "Particle", "산화공정", "SiO₂", "Deal-Grove", "발표 준비", "조별과제", "FLASH MEMORY", "Program", "Erase"],
       updated: "2026-11-24"
+    },
+    {
+      id: "interview-prep",
+      area: "interview",
+      title: "면접 준비",
+      short: "면접 준비",
+      category: "면접",
+      summary: "예상 질문과 답변 정리 (준비 중)",
+      tags: ["면접","준비"],
+      updated: "2026-12-29"
+    },
+    {
+      id: "interview-review",
+      area: "interview",
+      title: "면접 후기",
+      short: "면접 후기",
+      category: "면접",
+      summary: "면접 후기와 피드백 정리 (준비 중)",
+      tags: ["면접","후기"],
+      updated: "2026-12-29"
     },
     {
       id: "advice-notes",

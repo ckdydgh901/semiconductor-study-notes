@@ -519,8 +519,8 @@ window.SITE = {
     {
       id: "interview-prep",
       area: "interview",
-      title: "면접 준비",
-      short: "면접 준비",
+      title: "ICD 면접 준비",
+      short: "ICD 면접 준비",
       category: "면접",
       summary: "예상 질문과 답변 정리 (준비 중)",
       tags: ["면접","준비"],
@@ -529,8 +529,8 @@ window.SITE = {
     {
       id: "interview-review",
       area: "interview",
-      title: "면접 후기",
-      short: "면접 후기",
+      title: "ICD 면접 후기",
+      short: "ICD 면접 후기",
       category: "면접",
       summary: "ICD 1차·2차 면접 후기와 피드백 정리",
       tags: ["면접","후기","ICD"],

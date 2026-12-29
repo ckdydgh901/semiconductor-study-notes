@@ -517,6 +517,12 @@ window.SITE = {
       updated: "2026-11-24"
     },
     {
+      id: "interview-hap", area: "interview", title: "합연구 면접 준비", short: "합연구 면접 준비",
+      category: "면접", summary: "취업 스터디(합연구) 지원 면접 예상 질문과 답변",
+      tags: ["면접", "준비", "합연구"], date: "2026-12-19", updated: "2026-12-29",
+      notion: "https://app.notion.com/p/43b6b8b7c6bb80c9b0d4d51089e66f2c"
+    },
+    {
       id: "interview-prep",
       area: "interview",
       title: "ICD 면접 준비",

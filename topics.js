@@ -522,8 +522,8 @@ window.SITE = {
       title: "ICD 면접 준비",
       short: "ICD 면접 준비",
       category: "면접",
-      summary: "예상 질문과 답변 정리 (준비 중)",
-      tags: ["면접","준비"],
+      summary: "ICD 면접 예상 질문과 답변 — 질문을 누르면 답이 펼쳐지는 연습 페이지",
+      tags: ["면접","준비","ICD","식각","CMP","학부연구생"],
       updated: "2026-12-29"
     },
     {

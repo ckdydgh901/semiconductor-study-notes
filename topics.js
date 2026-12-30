@@ -502,7 +502,7 @@ window.SITE = {
       title: "식각 장비 특허 공부: Applied Materials",
       short: "AMAT 식각",
       category: "특허",
-      summary: "Applied Materials의 식각 장비 특허를 도면으로 하나씩 공부: 안쪽·바깥 coil, 전류 방향과 식각 균일도, RF feed, 실습 장비와 비교.",
+      summary: "Applied Materials의 식각 장비 특허를 도면으로 하나씩 공부: 안쪽·바깥 coil, 전류 방향과 식각 균일도, RF feed와 coil의 대칭, 실습 장비와 비교.",
       tags: ["특허","Applied Materials","ICP","coil","power divider","Source RF","Bias RF","throttle valve","APC","He 냉각","RIE","CCP","DPS","PlasmaPro 80"],
       date: "2026-12-30",
       updated: "2026-12-30",

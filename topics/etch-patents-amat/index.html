@@ -150,6 +150,58 @@
       </div>
     </section>
 
+    <section>
+      <h3 id="s1-6">1-6. FIG. 4B: 원통 위에 원판을 붙인 RF feed</h3>
+      <p>FIG. 4A에서는 원통(404)으로 가는 연결선(420)이 한쪽에만 붙어 있어 자기장이 한쪽으로 치우칠 수 있다. FIG. 4A는 원통의 길이(422)를 약 5~20 cm로 길게 해서 그 영향이 coil까지 미치지 않게 하고, FIG. 4B는 여기에 원판을 더한다.</p>
+      <figure><img src="images/us10573493-fig4b.png" width="1789" height="1142" alt="원통 위쪽에 원판을 붙인 RF feed의 단면도" loading="lazy" style="max-width:min(100%,560px);height:auto;background:#fff"><figcaption>FIG. 4B — 원판을 붙인 RF feed (출처: Applied Materials, US10573493B2)</figcaption></figure>
+      <ul>
+        <li><b class="k">402</b>: 가운데 막대. 안쪽 coil로 전력을 보낸다.</li>
+        <li><b class="k">404</b>: 막대를 둘러싼 원통. 바깥 coil로 전력을 보낸다.</li>
+        <li><b class="k">420</b>: 한쪽에 붙은 연결선</li>
+        <li><b class="k">424</b>: 원통 위쪽에 붙인 원판. 연결선은 원통이 아니라 이 원판에 연결된다.</li>
+      </ul>
+      <h4 id="s1-6-1">전체 결과</h4>
+      <ul>
+        <li>원판(424)이 차폐막(shield) 역할을 해서, 한쪽에 붙은 연결선 때문에 생기는 자기장의 치우침을 줄이거나 없앤다.</li>
+        <li>그래서 원통의 길이를 약 2~15 cm로 더 짧게 할 수 있다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3 id="s1-7">1-7. FIG. 5: 여러 가닥으로 나누어 대칭으로 배치한 coil</h3>
+      <p>두 coil을 위에서 내려다본 그림이다. coil 하나를 한 줄로 감지 않고, 여러 가닥으로 나누어 대칭으로 배치한다.</p>
+      <h4 id="s1-7-1">FIG. 5A: 안쪽 coil 2가닥, 바깥 coil 4가닥</h4>
+      <figure><img src="images/us10573493-fig5a.png" width="1673" height="1360" alt="안쪽 coil 두 가닥과 바깥 coil 네 가닥을 위에서 본 그림" loading="lazy" style="max-width:min(100%,560px);height:auto;background:#fff"><figcaption>FIG. 5A — 안쪽 2가닥, 바깥 4가닥 (출처: Applied Materials, US10573493B2)</figcaption></figure>
+      <ul>
+        <li><b class="k">402</b>: 가운데 막대. 안쪽 coil의 가닥들과 연결된다.</li>
+        <li><b class="k">404</b>: 막대를 둘러싼 원통. 바깥 coil의 가닥들과 연결된다.</li>
+        <li><b class="k">502A, 502B</b>: 안쪽 coil(110)의 두 가닥</li>
+        <li><b class="k">504A, 504B</b>: 막대(402)와 안쪽 coil을 잇는 다리(leg). 서로 마주 본다.</li>
+        <li><b class="k">506A, 506B</b>: 안쪽 coil의 각 가닥이 끝나는 접지(ground) 기둥</li>
+        <li><b class="k">508A~508D</b>: 바깥 coil(112)의 네 가닥</li>
+        <li><b class="k">510A~510D</b>: 원통(404)과 바깥 coil을 잇는 다리. 90° 간격이다.</li>
+        <li><b class="k">512A~512D</b>: 바깥 coil의 각 가닥이 끝나는 접지 기둥</li>
+      </ul>
+      <h4 id="s1-7-2">FIG. 5B: 안쪽 coil 4가닥, 바깥 coil 4가닥</h4>
+      <figure><img src="images/us10573493-fig5b.png" width="1673" height="1322" alt="안쪽 coil 네 가닥과 바깥 coil 네 가닥을 위에서 본 그림" loading="lazy" style="max-width:min(100%,560px);height:auto;background:#fff"><figcaption>FIG. 5B — 안쪽 4가닥, 바깥 4가닥 (출처: Applied Materials, US10573493B2)</figcaption></figure>
+      <ul>
+        <li><b class="k">502C, 502D</b>: 안쪽 coil에 더한 두 가닥. 안쪽 coil도 네 가닥이 된다.</li>
+        <li><b class="k">504C, 504D</b>: 더한 가닥의 다리</li>
+        <li><b class="k">506C, 506D</b>: 더한 가닥의 접지 기둥</li>
+        <li>바깥 coil은 FIG. 5A와 같다.</li>
+      </ul>
+      <h4 id="s1-7-3">전체 결과</h4>
+      <ul>
+        <li>전류는 RF feed(402, 404) → 다리 → coil 가닥 → 접지 기둥 순서로 흐른다.</li>
+        <li>다리와 접지 기둥을 같은 방향에 맞추고 일정한 각도로 배치해, coil이 만드는 전기장의 대칭을 유지한다.</li>
+        <li>가닥 수는 2개나 4개로 정해진 것이 아니라, 대칭만 유지하면 3개나 6개도 가능하다.</li>
+      </ul>
+      <p><b class="k">FIG. 3~5를 이어서 보면</b></p>
+      <ul>
+        <li>FIG. 3은 wafer 중심과 가장자리의 균일도를, FIG. 4와 FIG. 5는 한쪽으로 치우치지 않는 대칭을 다룬다. 둘 다 plasma를 고르게 만들기 위한 구조다.</li>
+      </ul>
+    </section>
+
   </main>
 </div>
 

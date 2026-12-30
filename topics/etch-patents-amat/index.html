@@ -72,6 +72,10 @@
         <p>A. 진공 pump(136)는 chamber 안의 gas를 계속 빼내고, throttle valve(127)는 pump로 가는 길을 얼마나 열지 조절해 압력을 원하는 값에 맞춘다. 압력계 값을 보고 개도를 자동으로 조절하는 것이 APC다.</p>
         <p class="q">Q. RF 전력이 많이 반사되면 어떤 문제가 생기나?</p>
         <p>A. 반사된 만큼 plasma에 들어가는 전력이 줄어든다. 예를 들어 500 W를 걸었는데 100 W가 반사되면 400 W만 전달된다. 그러면 plasma 밀도와 식각 속도가 recipe대로 나오지 않을 수 있어서, match network가 임피던스를 맞춰 반사를 줄인다(특허 밖 설명).</p>
+        <p class="q">Q. 임피던스(impedance)는 무엇인가?</p>
+        <p>A. RF 같은 교류 전기가 흐를 때 받는 방해의 크기다. 일반 저항에, coil이나 capacitor처럼 교류에서 생기는 방해까지 합친 값이다. 굵은 관을 흐르던 물이 갑자기 가는 관을 만나면 일부가 튕겨 나오는 것처럼, 임피던스가 서로 다르면 RF 전력의 일부가 되돌아온다. 이것이 반사 전력이다(특허 밖 설명).</p>
+        <p class="q">Q. match network는 무엇을 맞추는 부품인가?</p>
+        <p>A. RF generator 쪽과 coil·plasma 쪽의 임피던스를 맞춘다. generator는 보통 50 Ω에 맞춰져 있는데, plasma의 임피던스는 공정 조건에 따라 계속 바뀐다. 그래서 match network가 둘 사이에서 값을 조절해 반사 전력을 줄이고, 설정한 전력이 plasma에 잘 들어가게 한다. RF로 plasma를 만드는 장비에는 거의 다 있고, 이 특허에도 Source RF 쪽(114)과 Bias RF 쪽(124)에 하나씩 있다(50 Ω과 원리는 특허 밖 설명).</p>
         <p class="q">Q. RIE 장비는 CCP 방식인가?</p>
         <p>A. 실습 장비처럼 마주 보는 전극에 RF를 거는 RIE 장비는 CCP 방식이다. 다만 CCP는 plasma를 만드는 방식이고, RIE는 ion과 radical로 식각하는 방법을 가리키는 말이다(특허 밖 설명).</p>
       </div>

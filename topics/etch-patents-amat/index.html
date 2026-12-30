@@ -206,6 +206,115 @@
       </ul>
     </section>
 
+    <section>
+      <h2 id="s2">2. 바퀴살 모양의 평평한 coil을 쓴 ICP</h2>
+      <p>「Inductively coupled plasma source with radial coil network」 — <a href="https://patents.google.com/patent/US12463011B2/en" target="_blank" rel="noopener">US12463011B2</a></p>
+      <ul>
+        <li>출원 2023-11-11, 등록 2025-11-04</li>
+        <li><b class="k">장비 종류</b>: ICP 장비. 본문에서 RIE와 식각 균일도를 예로 설명한다.</li>
+        <li><b class="k">1번 특허와 비교</b>: 목적은 똑같이 plasma를 고르게 만드는 것이다. 1번은 두 coil의 전류 방향을 반대로 했고, 이 특허는 coil의 모양 자체를 바꿨다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3 id="s2-1">2-1. FIG. 1: 장비 전체 구조</h3>
+      <figure><img src="images/us12463011-fig1.png" width="1884" height="2587" alt="바퀴살 모양 coil을 쓴 ICP 장치의 전체 구조도" loading="lazy" style="max-width:min(100%,560px);height:auto;background:#fff"><figcaption>FIG. 1 — 장비 전체 구조 (출처: Applied Materials, US12463011B2)</figcaption></figure>
+      <ul>
+        <li><b class="k">122</b>: RF 전원</li>
+        <li><b class="k">118</b>: match network. 임피던스를 맞춰 반사 전력을 줄인다.</li>
+        <li><b class="k">112</b>: 바퀴살 모양 coil(radial coil network). 옆에서 본 그림이라 납작한 판처럼 보인다.</li>
+        <li><b class="k">114</b>: coil의 접지(ground)</li>
+        <li><b class="k">104</b>: chamber 뚜껑</li>
+        <li><b class="k">102</b>: chamber 몸체</li>
+        <li><b class="k">142</b>: gas 공급</li>
+        <li><b class="k">110</b>: plasma</li>
+        <li><b class="k">126</b>: wafer</li>
+        <li><b class="k">106</b>: wafer 받침</li>
+        <li><b class="k">138</b>: 장비를 제어하는 controller</li>
+        <li><b class="k">124, 120, 116(점선)</b>: 하나 더 달 수 있는 RF 전원, match network, 접지. 꼭 있어야 하는 것은 아니다.</li>
+        <li><b class="k">144(점선)</b>: 가운데로 gas 등을 넣는 장치. 이것도 선택 사항이다.</li>
+      </ul>
+      <h4 id="s2-1-1">전체 결과</h4>
+      <ul>
+        <li>RF 전력은 RF 전원(122) → match network(118) → 바퀴살 모양 coil(112) 순서로 가고, coil 아래 chamber 안에 plasma(110)가 생긴다.</li>
+        <li>1번 특허에서 안쪽 coil과 바깥 coil 두 개가 있던 자리에, 평평한 coil(112) 하나가 들어갔다.</li>
+      </ul>
+      <h4 id="s2-1-2">이해한 내용</h4>
+      <ul>
+        <li>이 장비도 ICP 방식이다. gas 공급부(142)에서 chamber 안으로 gas가 들어가고, 위쪽 coil에 걸린 RF 전력으로 plasma를 만든다.</li>
+        <li>wafer 받침(106) 쪽에 걸리는 Bias RF는 그림에 없고, 본문에도 나오지 않는다. 아래쪽 전력이 아니라 위쪽 coil을 어떻게 바꾸느냐에 대한 특허이기 때문이다.</li>
+        <li>RF 전원(124)과 match network(120)는 필요할 때 더 다는 선택 사항이다. 하나를 더 달면 두 전원의 주파수, 세기, 위상을 서로 다르게 줄 수 있다. 그러면 가지마다 흐르는 전류를 더 다양하게 조절해 plasma를 고르게 맞추기 좋다.</li>
+        <li>그래서 1번 특허와 다른 점은 coil에 있다. 가지 단위로 어떻게 조절하는지는 FIG. 2에서 확인한다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3 id="s2-2">2-2. FIG. 2: 위에서 내려다본 바퀴살 모양 coil</h3>
+      <p>FIG. 1의 112번 coil을 자세히 그린 것이다. 왼쪽(200A)은 위에서 내려다본 모습, 오른쪽(200B)은 비스듬히 본 모습이다.</p>
+      <figure><img src="images/us12463011-fig2.png" width="1890" height="1420" alt="안쪽 고리와 바깥 고리를 가지 여섯 개가 잇는 바퀴살 모양 coil" loading="lazy" style="max-width:min(100%,560px);height:auto;background:#fff"><figcaption>FIG. 2 — 바퀴살 모양 coil (출처: Applied Materials, US12463011B2)</figcaption></figure>
+      <ul>
+        <li><b class="k">112</b>: 바퀴살 모양 coil 전체</li>
+        <li><b class="k">202</b>: 안쪽 고리</li>
+        <li><b class="k">206</b>: 바깥 고리</li>
+        <li><b class="k">204</b>: 안쪽 고리와 바깥 고리를 잇는 가지(radial branch conductor). 그림에는 여섯 개가 있다(214도 그중 하나).</li>
+        <li><b class="k">208</b>: 가지마다 하나씩 들어 있는 capacitor</li>
+        <li><b class="k">210</b>: capacitor가 가지에 연결된 부분을 확대한 그림</li>
+        <li><b class="k">212</b>: RF 전력이 들어오는 지점. 안쪽 고리에 있다.</li>
+        <li><b class="k">216</b>: 접지(114)와 연결되는 지점. 바깥 고리에 있다.</li>
+        <li><b class="k">118, 122</b>: match network와 RF 전원</li>
+      </ul>
+      <h4 id="s2-2-1">전체 결과</h4>
+      <ul>
+        <li>안쪽 고리와 바깥 고리를 여러 개의 가지가 이어서 자전거 바퀴처럼 생긴 coil이다.</li>
+        <li>가지마다 capacitor(208)가 하나씩 있다. 이 값을 바꿀 수 있는 가변 capacitor를 쓰면 가지에 흐르는 전류를 조절할 수 있다.</li>
+      </ul>
+      <h4 id="s2-2-2">쉽게 이해하기: 가지마다 capacitor가 있다는 것은</h4>
+      <ul>
+        <li>가지 하나하나가 전류가 지나가는 길이고, 그 길마다 수도꼭지 같은 부품이 하나씩 달려 있다고 보면 된다. 그 수도꼭지가 capacitor(208)다.</li>
+        <li>FIG. 2의 capacitor는 기본적으로 값이 고정된 것이다. 이것을 값을 바꿀 수 있는 가변 capacitor로 교체한 것이 FIG. 8이다.</li>
+        <li>가변 capacitor의 값을 조절하면 그 가지로 흐르는 전류가 많아지거나 적어지고, 그 가지 아래쪽의 plasma도 세지거나 약해진다.</li>
+        <li>그래서 가지마다 전류를 다르게 주면 wafer 위치별로 식각을 고르게 맞출 수 있다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3 id="s2-3">2-3. FIG. 3: RF 전원을 두 개 연결한 coil</h3>
+      <p>FIG. 1에서 점선으로 그린 두 번째 RF 전원(124)을 실제로 연결한 모습이다. coil은 FIG. 2와 같다.</p>
+      <figure><img src="images/us12463011-fig3.png" width="1360" height="1175" alt="RF 전원 두 개를 서로 정반대쪽에 연결한 coil" loading="lazy" style="max-width:min(100%,560px);height:auto;background:#fff"><figcaption>FIG. 3 — RF 전원 두 개를 연결한 coil (출처: Applied Materials, US12463011B2)</figcaption></figure>
+      <ul>
+        <li><b class="k">122, 118</b>: 첫 번째 RF 전원과 match network</li>
+        <li><b class="k">212</b>: 첫 번째 전력이 들어오는 지점</li>
+        <li><b class="k">216, 114</b>: 첫 번째 접지 지점과 접지</li>
+        <li><b class="k">124, 120</b>: 두 번째 RF 전원과 match network</li>
+        <li><b class="k">316</b>: 두 번째 전력이 들어오는 지점. 212의 정반대쪽(180°)이다.</li>
+        <li><b class="k">318, 116</b>: 두 번째 접지 지점과 접지. 216의 정반대쪽(180°)이다.</li>
+      </ul>
+      <h4 id="s2-3-1">전체 결과</h4>
+      <ul>
+        <li>두 전원을 서로 정반대쪽에 연결한다.</li>
+        <li>두 전원의 주파수, 세기, 위상을 다르게 하면 가지마다 흐르는 전류를 바꿀 수 있어서, 전원이 하나일 때보다 plasma를 고르게 맞추는 방법이 많아진다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3 id="s2-4">2-4. FIG. 4: 가지마다 RF 전력을 따로 넣는 방식</h3>
+      <p>RF 전원은 하나지만, 전력을 여섯 갈래로 나누어 가지마다 하나씩 넣는 모습이다.</p>
+      <figure><img src="images/us12463011-fig4.png" width="1786" height="1290" alt="위상 조절 장치를 거쳐 가지 여섯 개에 RF 전력을 따로 넣는 구조" loading="lazy" style="max-width:min(100%,560px);height:auto;background:#fff"><figcaption>FIG. 4 — 가지마다 RF 전력을 따로 넣는 구조 (출처: Applied Materials, US12463011B2)</figcaption></figure>
+      <ul>
+        <li><b class="k">122, 118</b>: RF 전원과 match network</li>
+        <li><b class="k">406</b>: 위상 조절 장치 전체. match network와 coil 사이에 있다.</li>
+        <li><b class="k">402</b>: 작업자가 정한 위상 설정을 받아 여섯 개의 404를 움직이는 부품</li>
+        <li><b class="k">404</b>: 위상을 바꾸는 부품(phase shifter) 여섯 개. 가지마다 하나씩 연결된다.</li>
+        <li><b class="k">408</b>: 가지와 안쪽 고리가 만나는 지점. 여기로 전력이 들어간다.</li>
+        <li><b class="k">114, 116</b>: 접지. 바깥 고리에 두 개가 연결되어 있고, 개수와 위치는 바꿀 수 있다.</li>
+      </ul>
+      <h4 id="s2-4-1">전체 결과</h4>
+      <ul>
+        <li>가지 여섯 개에 들어가는 RF의 위상(전류가 커지고 작아지는 타이밍)을 하나하나 다르게 정할 수 있다.</li>
+        <li>접지의 개수와 위치를 바꾸는 것으로도 coil의 전류 분포를 조절할 수 있다.</li>
+      </ul>
+    </section>
+
   </main>
 </div>
 

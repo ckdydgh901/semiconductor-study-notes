@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>식각 장비 특허 공부: Applied Materials</title>
+<meta name="description" content="Applied Materials의 식각 장비 특허를 도면으로 하나씩 공부한 기록">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-topic="etch-patents-amat">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="주제"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">식각 특허: Applied Materials</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+
+    <header class="cover">
+      <h1>식각 장비 특허 공부: Applied Materials</h1>
+      <p class="meta">2026-12-30 공부 시작. Applied Materials의 식각 관련 특허를 하나씩 도면을 보며 정리한다.</p>
+    </header>
+
+    <section>
+      <h2 id="s1">1. 안쪽 coil과 바깥 coil의 전류 방향을 반대로 만든 ICP</h2>
+      <p>「Inductively coupled plasma apparatus」 — <a href="https://patents.google.com/patent/US10573493B2/en" target="_blank" rel="noopener">US10573493B2</a></p>
+      <ul>
+        <li>최초 출원(우선일) 2009-10-26, 이 특허의 출원 2016-03-15, 등록 2020-02-25</li>
+        <li><b class="k">장비 종류</b>: ICP 식각 장비. 특허 본문에 이 구조를 적용할 수 있는 장비의 예로 Applied Materials의 <b class="k">DPS 시리즈</b>(DPS, DPS II, DPS AE, DPS G3 poly etcher, DPS G5)가 적혀 있다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3 id="s1-1">1-1. FIG. 1: 장비 전체 구조</h3>
+      <div class="table-wrap"><table><thead><tr><th>역할</th><th>부품 (번호)</th></tr></thead><tbody><tr><td>plasma 만들기</td><td>Source RF(108) → match network(114) → power divider(105) → RF feed(106) → 안쪽 coil(110)과 바깥 coil(112)</td></tr><tr><td>ion 에너지 조절</td><td>Bias RF(122) → match network(124) → wafer 받침(116)</td></tr><tr><td>gas 공급</td><td>gas panel(138) → 주입구(126)</td></tr><tr><td>압력 조절과 배기</td><td>throttle valve(127), 진공 pump(136)</td></tr><tr><td>온도 조절</td><td>유전체 뚜껑(120) 위 heater(121), wafer 뒷면으로 가는 He(148)</td></tr></tbody></table></div>
+      <figure><img src="images/us10573493-fig1.png" width="1856" height="2935" alt="Applied Materials ICP 장치의 전체 구조도" loading="lazy" style="max-width:min(100%,560px);height:auto;background:#fff"><figcaption>FIG. 1 — ICP 장치 전체 구조 (출처: Applied Materials, US10573493B2)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>이 도면에서 배운 것 네 가지</p>
+        <p>- 1. <b>Source RF와 Bias RF</b>: Source RF(108)는 coil(110, 112)을 통해 plasma를 만들고 밀도를 정한다. 바닥 쪽에 걸리는 Bias RF(122)는 wafer로 오는 ion의 에너지를 정한다.</p>
+        <p>- 2. <b>두 coil의 전력 비율</b>: power divider(105)는 안쪽 coil과 바깥 coil에 Source RF 전력을 다르게 나누어 걸어 준다. 이렇게 하는 이유는 wafer 중심과 가장자리의 plasma 균일도를 높이기 위해서다.</p>
+        <p>- 3. <b>wafer 온도</b>: He(148)은 wafer 뒷면으로 들어가 열 전달을 돕는다. 식각이 진행되면 wafer 온도가 올라갈 수 있어서 이를 식히고, 전체 온도를 고르게 맞춘다.</p>
+        <p>- 4. <b>배기와 압력</b>: 진공 pump(136)는 gas를 빼내고, throttle valve(127)는 pump로 가는 길을 얼마나 열지 조절해 압력을 맞춘다. 실습 장비의 APC와 같은 역할이다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h3 id="s1-2">1-2. 공정 실습 장비와 비교</h3>
+      <p>실습 때 사진을 찍은 장비는 Oxford Instruments의 PlasmaPro 80 RIE이다(<a href="../thein-day21/index.html#s3-1">더인 교육 21일차</a>). RF 전원이 Table RF 하나인 CCP 방식이라, 특허의 ICP와 RF 구성이 다르다.</p>
+      <div class="table-wrap"><table><thead><tr><th>항목</th><th>실습 장비 (PlasmaPro 80 RIE)</th><th>특허 (US10573493B2)</th></tr></thead><tbody><tr><td>RF 전원</td><td>Table RF 하나</td><td>Source RF(108)와 Bias RF(122) 두 개</td></tr><tr><td>coil</td><td>없음</td><td>안쪽 coil(110), 바깥 coil(112)</td></tr><tr><td>gas 공급</td><td>MFC로 유량을 측정하고 조절</td><td>gas panel(138) → 주입구(126)</td></tr><tr><td>압력 조절</td><td>APC</td><td>throttle valve(127)</td></tr><tr><td>배기</td><td>Chamber pump로 저진공, Turbo pump로 고진공</td><td>진공 pump(136)</td></tr><tr><td>wafer 냉각</td><td>냉각수</td><td>wafer 뒷면 He(148)</td></tr></tbody></table></div>
+    </section>
+
+    <section>
+      <h3 id="s1-3">1-3. 질문과 답</h3>
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. throttle valve와 진공 pump는 무엇이 다른가?</p>
+        <p>A. 진공 pump(136)는 chamber 안의 gas를 계속 빼내고, throttle valve(127)는 pump로 가는 길을 얼마나 열지 조절해 압력을 원하는 값에 맞춘다. 압력계 값을 보고 개도를 자동으로 조절하는 것이 APC다.</p>
+        <p class="q">Q. RF 전력이 많이 반사되면 어떤 문제가 생기나?</p>
+        <p>A. 반사된 만큼 plasma에 들어가는 전력이 줄어든다. 예를 들어 500 W를 걸었는데 100 W가 반사되면 400 W만 전달된다. 그러면 plasma 밀도와 식각 속도가 recipe대로 나오지 않을 수 있어서, match network가 임피던스를 맞춰 반사를 줄인다(특허 밖 설명).</p>
+        <p class="q">Q. RIE 장비는 CCP 방식인가?</p>
+        <p>A. 실습 장비처럼 마주 보는 전극에 RF를 거는 RIE 장비는 CCP 방식이다. 다만 CCP는 plasma를 만드는 방식이고, RIE는 ion과 radical로 식각하는 방법을 가리키는 말이다(특허 밖 설명).</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

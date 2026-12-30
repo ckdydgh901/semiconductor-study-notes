@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>증착 장비 특허 공부: Applied Materials</title>
+<meta name="description" content="Applied Materials의 증착 장비 특허를 도면으로 하나씩 공부한 기록">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-topic="depo-patents-amat">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="주제"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">증착 특허: Applied Materials</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+
+    <header class="cover">
+      <h1>증착 장비 특허 공부: Applied Materials</h1>
+      <p class="meta">2026-12-30 공부 시작. Applied Materials의 증착 관련 특허를 하나씩 도면을 보며 정리한다.</p>
+    </header>
+
+    <section>
+      <h2 id="s1">1. magnetron을 기울인 PVD sputtering 장비</h2>
+      <p>「Tilted magnetron in a PVD sputtering deposition chamber」 — <a href="https://patents.google.com/patent/US11784032B2/en" target="_blank" rel="noopener">US11784032B2</a></p>
+      <ul>
+        <li>최초 출원(우선일) 2018-11-14, 등록 2023-10-10</li>
+        <li><b class="k">장비 종류</b>: magnetron 방식의 PVD sputtering 장비. 본문에 특정 제품 이름은 나오지 않는다.</li>
+        <li><b class="k">목적</b>: 박막의 두께와 stress를 고르게 만들고, target이 고르게 깎이게 한다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3 id="s1-1">1-1. FIG. 1: 장비 전체 구조</h3>
+      <figure><img src="images/us11784032-fig1.png" width="1869" height="2889" alt="기울인 magnetron이 target 위에 있는 PVD sputtering 장비 구조도" loading="lazy" style="max-width:min(100%,560px);height:auto;background:#fff"><figcaption>FIG. 1 — 장비 전체 구조 (출처: Applied Materials, US11784032B2)</figcaption></figure>
+      <h4 id="s1-1-1">위쪽: target과 magnetron</h4>
+      <ul>
+        <li><b class="k">16</b>: target. wafer에 입힐 금속 재료다.</li>
+        <li><b class="k">15, 17</b>: target의 아랫면(wafer를 보는 면)과 윗면</li>
+        <li><b class="k">50</b>: magnetron 전체</li>
+        <li><b class="k">52, 54</b>: 자석. 아래쪽이 S극인 것(52)과 N극인 것(54)이 번갈아 놓여 있다.</li>
+        <li><b class="k">56</b>: 자석을 붙인 판(backing plate). target에 대해 비스듬히 기울어져 있다.</li>
+        <li><b class="k">62, 65</b>: magnetron을 돌리는 축과 motor. 위아래로도 움직일 수 있다.</li>
+        <li><b class="k">60</b>: 회전의 중심축</li>
+        <li><b class="k">64, 66, 68</b>: magnetron이 들어 있는 공간, 냉각 chamber, 냉각수. target과 magnetron을 식힌다.</li>
+        <li><b class="k">70</b>: 축이 지나가는 곳의 seal</li>
+      </ul>
+      <h4 id="s1-1-2">아래쪽: chamber와 wafer</h4>
+      <ul>
+        <li><b class="k">12</b>: chamber 몸체</li>
+        <li><b class="k">14</b>: target과 chamber 사이의 ceramic 절연체</li>
+        <li><b class="k">18</b>: wafer</li>
+        <li><b class="k">20</b>: wafer 받침</li>
+        <li><b class="k">22</b>: wafer를 고정하는 clamp</li>
+        <li><b class="k">24</b>: shield. 튀어나온 금속이 chamber 벽에 묻지 않게 막고, 접지되어 있다.</li>
+        <li><b class="k">28, 30</b>: wafer 받침에 거는 RF 전원과 연결 회로</li>
+      </ul>
+      <h4 id="s1-1-3">gas와 배기</h4>
+      <ul>
+        <li><b class="k">34, 36</b>: Ar gas와 MFC</li>
+        <li><b class="k">38, 40</b>: N₂ gas와 MFC. TiN, TaN 같은 질화막을 만들 때 쓴다.</li>
+        <li><b class="k">42</b>: gas가 들어가는 틈</li>
+        <li><b class="k">44</b>: 진공 pump</li>
+        <li><b class="k">48</b>: 장비를 제어하는 controller</li>
+      </ul>
+      <h4 id="s1-1-4">전체 결과</h4>
+      <ol>
+        <li>Ar gas를 넣고 plasma를 만들면 Ar ion이 생긴다.</li>
+        <li>음의 전압이 걸린 target으로 Ar ion이 끌려가 부딪히고, 그 충격으로 target의 금속이 튀어나온다.</li>
+        <li>튀어나온 금속이 아래 wafer에 쌓여 박막이 된다.</li>
+        <li>target 위의 magnetron은 자기장으로 전자를 target 근처에 가두어 ion이 더 많이 생기게 한다.</li>
+      </ol>
+      <h4 id="s1-1-5">이해한 내용: magnetron을 왜 기울였나</h4>
+      <ul>
+        <li><b class="k">기울이면</b>: target에 가까운 쪽 자석은 자기장이 세고, 먼 쪽 자석은 약하다. 이 상태로 돌리면 target의 한 자리 위로 센 자석과 약한 자석이 번갈아 지나가서 자기장 세기가 평균이 된다.</li>
+        <li><b class="k">수평으로 놓으면</b>: 자기장이 센 자리가 늘 같은 원 위에 있게 된다. 돌려도 그 원을 따라 더 깎여서 target에 고리 모양의 홈이 파이고, 막 두께도 고르지 않게 되기 쉽다(고리 모양 홈은 특허 밖 설명).</li>
+        <li><b class="k">결국 목적은</b>: wafer 전체에 막을 균일하게 증착하는 것이다. 특허에는 막의 두께와 stress가 고르게 되는 것이 좋은 막의 핵심이라고 적혀 있다.</li>
+        <li><b class="k">target에도 좋은 점</b>: target이 고르게 깎인다. 특허에는 고르지 않게 깎이면 target의 수명이 줄어든다고 적혀 있다.</li>
+        <li>식각 특허에서 coil을 바꿔 식각을 고르게 했듯이, 여기서는 자석을 기울여 증착을 고르게 한다. 둘 다 균일도를 장비 구조로 해결한 것이다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3 id="s1-2">1-2. FIG. 2: 기울인 magnetron을 옆에서 본 모습</h3>
+      <p>FIG. 1에서 magnetron(50)과 target(16)만 크게 그린 그림이다.</p>
+      <figure><img src="images/us11784032-fig2.png" width="1753" height="1130" alt="target에 대해 비스듬히 기울어진 자석 판" loading="lazy" style="max-width:min(100%,560px);height:auto;background:#fff"><figcaption>FIG. 2 — 기울인 magnetron을 옆에서 본 모습 (출처: Applied Materials, US11784032B2)</figcaption></figure>
+      <ul>
+        <li><b class="k">16, 17</b>: target과 target의 윗면</li>
+        <li><b class="k">50</b>: magnetron 전체</li>
+        <li><b class="k">56</b>: 자석을 붙인 판</li>
+        <li><b class="k">52, 54</b>: 자석</li>
+        <li><b class="k">201, 205</b>: 자석의 아래쪽 끝. target을 향한다.</li>
+        <li><b class="k">203, 207</b>: 자석의 위쪽 끝. 판(56)에 붙어 있다.</li>
+        <li><b class="k">202(점선)</b>: 자석 아래쪽 끝을 이은 면. 이 면이 target에 대해 기울어져 있다.</li>
+        <li><b class="k">A</b>: 이 면과 target 사이의 기울어진 각도</li>
+        <li><b class="k">204</b>: 판을 회전축과 잇는 연결부</li>
+        <li><b class="k">L</b>: 판의 길이 방향</li>
+      </ul>
+      <h4 id="s1-2-1">전체 결과</h4>
+      <ul>
+        <li>자석 길이는 모두 같고, 판을 통째로 기울여서 자석마다 target까지의 거리를 다르게 만든다.</li>
+        <li>기울이는 각도는 약 0.3~5°이고, 예로 1~2°를 든다. 너무 작으면 자기장을 평균 내는 효과가 줄고, 너무 크면 장비를 만들기 어렵다. (FIG. 2를 설명하는 부분에는 약 1~20°라는 더 넓은 범위도 적혀 있다.)</li>
+        <li>각도는 motor로 조절할 수 있다. 막의 두께나 stress를 잰 결과를 보고 wafer마다, 또는 공정 중에도 바꿀 수 있다.</li>
+      </ul>
+      <h4 id="s1-2-2">이해한 내용</h4>
+      <ul>
+        <li><b class="k">회전과 각도는 다른 것이다</b>: 자석은 가운데 축을 중심으로 돌면서 자기장을 평균 낸다. 각도는 그때 자석을 얼마나 기울여 둘지를 정한다.</li>
+        <li><b class="k">target은 소모품이다</b>: 고르게 깎이면 target을 균일하게 쓸 수 있어 수명에도 유리하다. 교체 주기가 길어지면 장비를 세우는 시간과 비용도 줄일 수 있다(교체 주기와 비용은 특허 밖 설명).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3 id="s1-3">1-3. FIG. 3: 자석을 놓는 모양</h3>
+      <h4 id="s1-3-1">FIG. 3A: 자석을 한 줄로 놓은 magnetron (위에서 본 모습)</h4>
+      <figure><img src="images/us11784032-fig3a.png" width="1572" height="847" alt="자석이 한 줄로 놓인 판을 위에서 본 그림" loading="lazy" style="max-width:min(100%,560px);height:auto;background:#fff"><figcaption>FIG. 3A — 자석을 한 줄로 놓은 magnetron (출처: Applied Materials, US11784032B2)</figcaption></figure>
+      <ul>
+        <li><b class="k">56</b>: 자석을 붙인 판</li>
+        <li><b class="k">52, 54(점선 원)</b>: 판 아래에 붙은 자석. 한 줄로 놓여 있다.</li>
+        <li><b class="k">204</b>: 판을 회전축과 잇는 연결부. 길이 방향의 가운데에 있다.</li>
+        <li><b class="k">L, W</b>: 판의 길이 방향과 폭 방향</li>
+      </ul>
+      <h4 id="s1-3-2">FIG. 3B: 자석을 둥글게 놓은 magnetron (비스듬히 본 모습)</h4>
+      <figure><img src="images/us11784032-fig3b.png" width="2882" height="1879" alt="두 판 사이에 원기둥 자석이 둥글게 늘어선 그림" loading="lazy" style="max-width:min(100%,560px);height:auto;background:#fff"><figcaption>FIG. 3B — 자석을 둥글게 놓은 magnetron (출처: Applied Materials, US11784032B2)</figcaption></figure>
+      <ul>
+        <li><b class="k">56</b>: 자석 위쪽의 판</li>
+        <li><b class="k">302</b>: 자석 아래쪽의 판. target에 대해 기울어지는 면이다.</li>
+        <li><b class="k">52, 54</b>: 두 판 사이에 둥글게 늘어선 자석</li>
+        <li><b class="k">203, 207</b>: 자석의 위쪽 끝</li>
+        <li><b class="k">201, 205</b>: 자석의 아래쪽 끝</li>
+        <li><b class="k">204</b>: 회전축과 잇는 연결부</li>
+      </ul>
+      <h4 id="s1-3-3">전체 결과</h4>
+      <ul>
+        <li>자석은 한 줄로 놓을 수도 있고, 원 모양 등으로 둥글게 놓을 수도 있다.</li>
+        <li>놓는 모양이 달라도 판을 기울여 돌린다는 핵심은 같다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3 id="s1-4">1-4. FIG. 4: 기울였을 때 막의 stress 결과</h3>
+      <p>wafer 위치에 따라 막의 stress가 얼마나 다른지 비교한 그래프다. 선이 평평할수록 wafer 전체에서 stress가 고르다는 뜻이다.</p>
+      <figure><img src="images/us11784032-fig4.png" width="2191" height="1572" alt="기존 magnetron과 기울인 magnetron으로 만든 막의 stress 그래프" loading="lazy" style="max-width:min(100%,560px);height:auto;background:#fff"><figcaption>FIG. 4 — wafer 위치별 막의 stress 비교 (출처: Applied Materials, US11784032B2)</figcaption></figure>
+      <ul>
+        <li><b class="k">가로축</b>: wafer 위의 위치. 가운데 세로선이 중심이다.</li>
+        <li><b class="k">세로 방향</b>: 막의 stress. 그림에 숫자는 적혀 있지 않다.</li>
+        <li><b class="k">402, 404(점선)</b>: 기존 magnetron으로 만든 막. 가운데가 볼록하게 솟아 위치별 차이가 크다.</li>
+        <li><b class="k">406, 408(실선)</b>: 약 1° 기울인 magnetron으로 만든 막. 훨씬 평평하다.</li>
+        <li>402와 406은 bias 전력이 같고, 404와 408도 서로 같다. 402와 406이 더 낮은 bias 전력을 쓴 경우다.</li>
+      </ul>
+      <h4 id="s1-4-1">전체 결과</h4>
+      <ul>
+        <li>bias 전력이 같을 때 비교하면(402와 406, 404와 408), magnetron을 기울인 쪽이 두 경우 모두 훨씬 평평하다.</li>
+        <li>약 1°만 기울여도 막의 stress가 wafer 전체에서 고르게 된다.</li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

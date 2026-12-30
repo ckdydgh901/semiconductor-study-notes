@@ -509,6 +509,18 @@ window.SITE = {
       notion: "https://app.notion.com/p/4466b8b7c6bb8141be08c49044f31ecb"
     },
     {
+      id: "depo-patents-amat",
+      area: "patent",
+      title: "증착 장비 특허 공부: Applied Materials",
+      short: "AMAT 증착",
+      category: "특허",
+      summary: "Applied Materials의 증착 장비 특허를 도면으로 하나씩 공부: PVD sputtering 장비 구조, 기울인 magnetron과 박막 균일도, target 수명.",
+      tags: ["특허","Applied Materials","PVD","sputtering","magnetron","target","shield","stress","균일도"],
+      date: "2026-12-30",
+      updated: "2026-12-30",
+      notion: "https://app.notion.com/p/4466b8b7c6bb8195a686dbf56abe4920"
+    },
+    {
       id: "notes-qa",
       area: "notes",
       title: "반도체 정리노트 Q&A 연습",

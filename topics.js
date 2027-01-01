@@ -205,7 +205,7 @@ window.SITE = {
       summary: "Dry Etch vs Wet Etch, 식각 파라미터(선택비·이방성·균일도)와 식각 이후 현상, 진공(Conductance·Throughput·Residence Time), ESC, Plasma 조건과 방전·Sheath, RF Plasma와 DC Self-bias(87pg 토론 문제)를 정리한 노트.",
       tags: ["더인 교육", "6일차", "Dry Etch", "Wet Etch", "식각", "이방성", "Conductance", "Throughput", "진공", "ESC", "Plasma", "디바이 차폐", "Sheath", "Presheath", "RF", "DC Self-bias", "Blocking capacitor"],
       date: "2026-11-09",
-      updated: "2026-11-24",
+      updated: "2027-01-01",
       notion: "https://app.notion.com/p/4136b8b7c6bb80d98216dcb107624403"
     },
     {

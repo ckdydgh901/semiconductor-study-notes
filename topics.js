@@ -34,8 +34,8 @@ window.SITE = {
     },
     {
       id: "notes",
-      name: "반도체 정리노트",
-      desc: "Word 등으로 따로 정리한 반도체 질문·답변 노트와 연습 (더인 교육 내용만 담지 않는 모음)"
+      name: "Q&A",
+      desc: "분류를 골라 질문에 먼저 답해 본 뒤, 눌러서 답을 확인하는 연습장"
     },
     {
       id: "paper",
@@ -521,14 +521,124 @@ window.SITE = {
       notion: "https://app.notion.com/p/4466b8b7c6bb8195a686dbf56abe4920"
     },
     {
-      id: "notes-qa",
+      id: "qa-basic",
       area: "notes",
-      title: "반도체 정리노트 Q&A 연습",
-      short: "Q&A 연습",
-      category: "반도체 정리노트",
-      summary: "Word로 정리한 반도체 질문 47개와 답변. 질문만 보고 먼저 답해 본 뒤 눌러서 답을 확인하는 연습용 페이지.",
-      tags: ["반도체 정리노트", "Q&A", "면접 연습", "질문", "답변", "반도체 정리노트", "Word"],
-      updated: "2026-12-01"
+      title: "반도체 기초와 소자",
+      short: "반도체 기초와 소자",
+      category: "Q&A",
+      summary: "15문항",
+      tags: ["Q&A", "반도체 기초와 소자", "면접 연습"],
+      updated: "2027-01-02"
+    },
+    {
+      id: "qa-photo",
+      area: "notes",
+      title: "Photo",
+      short: "Photo",
+      category: "Q&A",
+      summary: "25문항",
+      tags: ["Q&A", "Photo", "면접 연습"],
+      updated: "2027-01-02"
+    },
+    {
+      id: "qa-etch",
+      area: "notes",
+      title: "Etch",
+      short: "Etch",
+      category: "Q&A",
+      summary: "2문항",
+      tags: ["Q&A", "Etch", "면접 연습"],
+      updated: "2027-01-02"
+    },
+    {
+      id: "qa-oxidation",
+      area: "notes",
+      title: "Oxidation",
+      short: "Oxidation",
+      category: "Q&A",
+      summary: "2문항",
+      tags: ["Q&A", "Oxidation", "면접 연습"],
+      updated: "2027-01-02"
+    },
+    {
+      id: "qa-diffusion",
+      area: "notes",
+      title: "Diffusion",
+      short: "Diffusion",
+      category: "Q&A",
+      summary: "0문항",
+      tags: ["Q&A", "Diffusion", "면접 연습"],
+      updated: "2027-01-02"
+    },
+    {
+      id: "qa-implant",
+      area: "notes",
+      title: "Ion Implantation",
+      short: "Ion Implantation",
+      category: "Q&A",
+      summary: "0문항",
+      tags: ["Q&A", "Ion Implantation", "면접 연습"],
+      updated: "2027-01-02"
+    },
+    {
+      id: "qa-depo",
+      area: "notes",
+      title: "Deposition",
+      short: "Deposition",
+      category: "Q&A",
+      summary: "3문항",
+      tags: ["Q&A", "Deposition", "면접 연습"],
+      updated: "2027-01-02"
+    },
+    {
+      id: "qa-metal",
+      area: "notes",
+      title: "Metal",
+      short: "Metal",
+      category: "Q&A",
+      summary: "0문항",
+      tags: ["Q&A", "Metal", "면접 연습"],
+      updated: "2027-01-02"
+    },
+    {
+      id: "qa-cmp",
+      area: "notes",
+      title: "CMP",
+      short: "CMP",
+      category: "Q&A",
+      summary: "0문항",
+      tags: ["Q&A", "CMP", "면접 연습"],
+      updated: "2027-01-02"
+    },
+    {
+      id: "qa-clean",
+      area: "notes",
+      title: "Clean",
+      short: "Clean",
+      category: "Q&A",
+      summary: "0문항",
+      tags: ["Q&A", "Clean", "면접 연습"],
+      updated: "2027-01-02"
+    },
+    {
+      id: "qa-equip",
+      area: "notes",
+      title: "장비",
+      short: "장비",
+      category: "Q&A",
+      summary: "0문항",
+      tags: ["Q&A", "장비", "면접 연습"],
+      updated: "2027-01-02"
+    },
+    {
+      id: "qa-ai",
+      area: "notes",
+      title: "AI·데이터 분석",
+      short: "AI·데이터 분석",
+      category: "Q&A",
+      summary: "0문항",
+      tags: ["Q&A", "AI·데이터 분석", "면접 연습"],
+      updated: "2027-01-02"
     },
     {
       id: "thein-homework",

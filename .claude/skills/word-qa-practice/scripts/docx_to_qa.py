@@ -1,32 +1,44 @@
-"""Word(.docx) 'Q1. … / A1. …' 정리노트 -> 사이트 연습용 Q&A 페이지(topics/<id>/index.html).
+"""Word(.docx) 'Q1. … / A1. …' 정리노트 -> 사이트 "Q&A" 영역의 분류별 연습 페이지(topics/qa-*/index.html).
 질문만 보이고 클릭하면 답이 펼쳐지는 <details> 카드로 만든다. file://에서 동작(서버·fetch 불필요).
 
-사용: python docx_to_qa.py <docx경로> <topic-id> [<작업폴더>]
+사용: python docx_to_qa.py <docx경로> [<작업폴더>]
   - Word가 열려 있어도 읽을 수 있지만, 저장하지 않은 수정은 파일에 없다(Ctrl+S 후 실행).
   - 열린 Word 파일은 작업폴더로 복사해서 읽는다(원본은 건드리지 않음).
 규칙(원문 그대로): 질문/답 텍스트·번호·오타·메모(*…, (수정이 필요한 답변) 등)를 바꾸지 않는다.
-  "[답변]" 줄(구분 표시)만 뺀다. 첨자·단위 표기는 여기서 바꾸지 않는다(사용자 승인 후 notation-fix로).
-섹션 묶음(GROUPS)은 질문 번호 기준으로 이 파일에서 정한다. 새 질문이 늘면 GROUPS를 손본다.
+  "[답변]" 줄(구분 표시)만 뺀다.
+분류(CATEGORIES)는 질문 번호 기준으로 이 파일에서 정한다. 분류에 없는 질문이 있으면 아무것도 쓰지 않고 멈춘다.
+분류 페이지는 통째로 다시 만들어지므로, 페이지에만 직접 추가한 문항은 EXTRA나 Word에 옮겨 두어야 남는다.
 """
 import sys, os, re, html, shutil, tempfile
 import docx
 
 PROJ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..")).replace("\\", "/")
 
-TITLE = "반도체 정리노트 Q&A 연습"
-SHORT = "Q&A 연습"
-# (섹션을 시작하는 질문 id, 섹션 제목)
-GROUPS = [
-    ("1", "Q1~Q2. 반도체의 정의와 종류"),
-    ("3", "Q3~Q5. Nitride, 건물 비유, 공정 변천사"),
-    ("6", "Q6~Q8. 유전체와 High-k / Low-k"),
-    ("9", "Q9~Q15. 8대 공정과 Photo 공정 기초"),
-    ("16", "Q16~Q20. 해상도, Yellow Room, 스넬의 법칙·간섭·회절"),
-    ("21", "Q21~Q23-3. PR (Negative PR, 흡광계수, NUV 구성·용해)"),
-    ("24", "Q24~Q25-1. Wafer"),
-    ("26", "Q26~Q28. NA, k₁, 회로 선폭"),
-    ("29", "Q29~Q31-4. Bake, PEB, HMDS, Adhesion"),
-    ("32", "Q32~Q33-1. PMOS, Passivation"),
+# (폴더 id, 분류 이름, [(소제목, [질문 번호…]), …]). 순서는 topics.js의 하위 탭 순서와 같다.
+CATEGORIES = [
+    ("qa-basic", "반도체 기초와 소자", [
+        ("반도체의 정의와 종류", ["1", "2"]),
+        ("건물 비유, 공정 변천사", ["4", "5"]),
+        ("유전체와 High-k / Low-k", ["6", "6-1", "7", "7-1", "7-2", "8"]),
+        ("8대 공정", ["9"]),
+        ("Wafer", ["24", "25", "25-1"]),
+        ("소자", ["32"])]),
+    ("qa-photo", "Photo", [
+        ("Photo 공정 기초", ["10", "11", "12", "15"]),
+        ("해상도, Yellow Room, 스넬의 법칙·간섭·회절", ["16", "17", "18", "19", "20"]),
+        ("PR", ["21", "22", "23", "23-1", "23-2", "23-3"]),
+        ("NA, k₁, 회로 선폭", ["26", "27", "27-1", "28"]),
+        ("Bake, PEB, HMDS, Adhesion", ["29", "30", "31", "31-1", "31-2", "31-3"])]),
+    ("qa-etch", "Etch", [("Dry Etch와 Wet 공정", ["13", "14"])]),
+    ("qa-oxidation", "Oxidation", [("SiO₂", ["31-4", "33"])]),
+    ("qa-diffusion", "Diffusion", []),
+    ("qa-implant", "Ion Implantation", []),
+    ("qa-depo", "Deposition", [("Nitride와 Passivation", ["3", "3-1", "33-1"])]),
+    ("qa-metal", "Metal", []),
+    ("qa-cmp", "CMP", []),
+    ("qa-clean", "Clean", []),
+    ("qa-equip", "장비", []),
+    ("qa-ai", "AI·데이터 분석", []),
 ]
 
 Q_RE = re.compile(r"^(?:\[[^\]]*\]\s*)?Q(\d+(?:-\d+)?)[.)]")
@@ -94,31 +106,32 @@ def card(it):
             '        <div class="ans">%s</div>\n      </details>\n') % (it["id"], esc(it["q"]), qsub, ans)
 
 
-def build(head, items, pid):
-    first_ids = {g[0]: g[1] for g in GROUPS}
-    body, n, open_sec = [], 0, False
-    for it in items:
-        if it["id"] in first_ids:
-            if open_sec:
-                body.append("    </section>\n\n")
-            n += 1
-            body.append('    <section>\n      <h2 id="s%d">%d. %s</h2>\n' % (n, n, esc(first_ids[it["id"]])))
-            open_sec = True
-        body.append(card(it))
-    if open_sec:
-        body.append("    </section>\n")
-    tips = [x for x in head[1:]]  # head[0]은 문서 제목
-    tip_html = ""
-    if tips:
-        tip_html = ('    <div class="note"><b>[사용자 노트 필기]</b>\n' +
-                    "".join("      <p>%s</p>\n" % esc(x) for x in tips) + "    </div>\n")
+def tips_html(head):
+    tips = head[1:]  # head[0]은 문서 제목
+    if not tips:
+        return ""
+    return ('    <div class="note"><b>[사용자 노트 필기]</b>\n' +
+            "".join("      <p>%s</p>\n" % esc(x) for x in tips) + "    </div>\n")
+
+
+def build(pid, name, groups, cards, tips):
+    """cards: {질문 번호: <details> HTML}"""
+    body, count = [], 0
+    for n, (sub, ids) in enumerate(groups, 1):
+        body.append('    <section>\n      <h2 id="s%d">%d. %s</h2>\n' % (n, n, sub))
+        for i in ids:
+            body.append(cards[i])
+            count += 1
+        body.append("    </section>\n\n")
+    if not count:
+        body.append('    <p class="meta">아직 문항이 없습니다.</p>\n')
     return '''<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%(title)s</title>
-<meta name="description" content="Word로 정리한 반도체 질문과 답변. 질문만 보고 답해 본 뒤 눌러서 답을 확인하는 연습용 페이지">
+<title>Q&A %(title)s</title>
+<meta name="description" content="%(title)s 질문과 답변. 질문만 보고 답해 본 뒤 눌러서 답을 확인하는 연습용 페이지">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -138,7 +151,7 @@ def build(head, items, pid):
 <div class="layout">
   <aside id="sidebar" class="sidebar" aria-label="목차">
     <div class="sidebar-head">
-      <a href="#top" class="sidebar-title">%(short)s</a>
+      <a href="#top" class="sidebar-title">%(title)s</a>
     </div>
     <nav id="toc"></nav>
   </aside>
@@ -147,8 +160,8 @@ def build(head, items, pid):
   <main id="top" class="content">
 
     <header class="cover">
-      <h1>%(title)s</h1>
-      <p class="meta">질문만 보고 먼저 말해 본 뒤, 질문을 눌러서 답변을 확인합니다. (총 %(count)d문항)</p>
+      <h1>Q&A: %(title)s</h1>
+      <p class="meta">질문만 보고 먼저 말해 본 뒤, 질문을 눌러서 답변을 확인합니다. (%(count)d문항)</p>
       <p class="meta">출처: Word 파일 「반도체 정리노트」 (사용자 정리)</p>
       <div class="qa-tools">
         <button type="button" class="qa-btn" id="openAll">모두 펼치기</button>
@@ -189,21 +202,29 @@ def build(head, items, pid):
 </script>
 </body>
 </html>
-''' % dict(title=TITLE, pid=pid, short=SHORT, count=len(items), tips=tip_html, body="".join(body))
+''' % dict(title=name, pid=pid, count=count, tips=tips, body="".join(body))
+
+
+def write_pages(cards, tips):
+    used = [i for _, _, g in CATEGORIES for _, ids in g for i in ids]
+    unmapped = [i for i in cards if i not in used]
+    missing = [i for i in used if i not in cards]
+    if unmapped or missing or len(used) != len(set(used)):
+        sys.exit("CATEGORIES를 고치세요. 분류 없는 질문: %s / 없는 번호: %s" % (unmapped, missing))
+    for pid, name, groups in CATEGORIES:
+        out_dir = os.path.join(PROJ, "topics", pid)
+        os.makedirs(out_dir, exist_ok=True)
+        open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(build(pid, name, groups, cards, tips))
+        print(pid, sum(len(ids) for _, ids in groups))
 
 
 if __name__ == "__main__":
-    src, pid = sys.argv[1], sys.argv[2]
-    work = sys.argv[3] if len(sys.argv) > 3 else tempfile.gettempdir()
+    src = sys.argv[1]
+    work = sys.argv[2] if len(sys.argv) > 2 else tempfile.gettempdir()
     tmp = os.path.join(work, "_qa_copy.docx")
     shutil.copy(src, tmp)                      # Word가 열어 둔 파일이어도 복사본으로 읽는다
     head, items = parse(tmp)
-    out_dir = os.path.join(PROJ, "topics", pid)
-    os.makedirs(out_dir, exist_ok=True)
-    page = build(head, items, pid)
-    open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(page)
-    ids = [it["id"] for it in items]
-    print("questions:", len(items), "| groups:", len(GROUPS))
-    print("unlabeled starts:", [g[0] for g in GROUPS if g[0] not in ids])
+    write_pages({it["id"]: card(it) for it in items}, tips_html(head))
+    print("questions:", len(items))
     print("empty answers:", [it["id"] for it in items if not it["ans"]])
     print("with qsub:", [it["id"] for it in items if it["qsub"]])

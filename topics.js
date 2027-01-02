@@ -23,9 +23,9 @@ window.SITE = {
   name: "나의 공부 공간",
   areas: [
     {
-      id: "study",
-      name: "반도체 공부",
-      desc: "Dr.Sammy 영상 등으로 내가 따로 공부한 반도체 공정·소자 내용"
+      id: "til",
+      name: "TIL",
+      desc: "날짜별로 새로 안 것과 헷갈렸던 것을 적어 두고 다시 보는 곳"
     },
     {
       id: "thein",
@@ -34,8 +34,13 @@ window.SITE = {
     },
     {
       id: "notes",
-      name: "Q&A",
+      name: "질문 노트",
       desc: "분류를 골라 질문에 먼저 답해 본 뒤, 눌러서 답을 확인하는 연습장"
+    },
+    {
+      id: "study",
+      name: "반도체 배경지식",
+      desc: "Dr.Sammy 영상 등으로 내가 따로 공부한 반도체 공정·소자 내용"
     },
     {
       id: "paper",
@@ -525,7 +530,7 @@ window.SITE = {
       area: "notes",
       title: "반도체 기초와 소자",
       short: "반도체 기초와 소자",
-      category: "Q&A",
+      category: "질문 노트",
       summary: "15문항",
       tags: ["Q&A", "반도체 기초와 소자", "면접 연습"],
       updated: "2027-01-02"
@@ -535,7 +540,7 @@ window.SITE = {
       area: "notes",
       title: "Photo",
       short: "Photo",
-      category: "Q&A",
+      category: "질문 노트",
       summary: "25문항",
       tags: ["Q&A", "Photo", "면접 연습"],
       updated: "2027-01-02"
@@ -545,7 +550,7 @@ window.SITE = {
       area: "notes",
       title: "Etch",
       short: "Etch",
-      category: "Q&A",
+      category: "질문 노트",
       summary: "2문항",
       tags: ["Q&A", "Etch", "면접 연습"],
       updated: "2027-01-02"
@@ -555,7 +560,7 @@ window.SITE = {
       area: "notes",
       title: "Oxidation",
       short: "Oxidation",
-      category: "Q&A",
+      category: "질문 노트",
       summary: "2문항",
       tags: ["Q&A", "Oxidation", "면접 연습"],
       updated: "2027-01-02"
@@ -565,7 +570,7 @@ window.SITE = {
       area: "notes",
       title: "Diffusion",
       short: "Diffusion",
-      category: "Q&A",
+      category: "질문 노트",
       summary: "0문항",
       tags: ["Q&A", "Diffusion", "면접 연습"],
       updated: "2027-01-02"
@@ -575,7 +580,7 @@ window.SITE = {
       area: "notes",
       title: "Ion Implantation",
       short: "Ion Implantation",
-      category: "Q&A",
+      category: "질문 노트",
       summary: "0문항",
       tags: ["Q&A", "Ion Implantation", "면접 연습"],
       updated: "2027-01-02"
@@ -585,7 +590,7 @@ window.SITE = {
       area: "notes",
       title: "Deposition",
       short: "Deposition",
-      category: "Q&A",
+      category: "질문 노트",
       summary: "3문항",
       tags: ["Q&A", "Deposition", "면접 연습"],
       updated: "2027-01-02"
@@ -595,7 +600,7 @@ window.SITE = {
       area: "notes",
       title: "Metal",
       short: "Metal",
-      category: "Q&A",
+      category: "질문 노트",
       summary: "0문항",
       tags: ["Q&A", "Metal", "면접 연습"],
       updated: "2027-01-02"
@@ -605,7 +610,7 @@ window.SITE = {
       area: "notes",
       title: "CMP",
       short: "CMP",
-      category: "Q&A",
+      category: "질문 노트",
       summary: "0문항",
       tags: ["Q&A", "CMP", "면접 연습"],
       updated: "2027-01-02"
@@ -615,7 +620,7 @@ window.SITE = {
       area: "notes",
       title: "Clean",
       short: "Clean",
-      category: "Q&A",
+      category: "질문 노트",
       summary: "0문항",
       tags: ["Q&A", "Clean", "면접 연습"],
       updated: "2027-01-02"
@@ -625,7 +630,7 @@ window.SITE = {
       area: "notes",
       title: "장비",
       short: "장비",
-      category: "Q&A",
+      category: "질문 노트",
       summary: "0문항",
       tags: ["Q&A", "장비", "면접 연습"],
       updated: "2027-01-02"
@@ -635,7 +640,7 @@ window.SITE = {
       area: "notes",
       title: "AI·데이터 분석",
       short: "AI·데이터 분석",
-      category: "Q&A",
+      category: "질문 노트",
       summary: "0문항",
       tags: ["Q&A", "AI·데이터 분석", "면접 연습"],
       updated: "2027-01-02"
@@ -695,6 +700,16 @@ window.SITE = {
       summary: "PHM 2016 CMP 데이터 팀 프로젝트를 처음부터 쉽게 정리했다. 센서 기록을 웨이퍼 단위로 요약하고 변수를 95개에서 46개로 줄인 뒤, 공정 변수만으로는 미래 예측이 어려워 직전 웨이퍼 제거율로 연마 전에 경보하는 흐름과 질문·답을 담았다.",
       tags: ["CMP", "제거율", "이상 탐지", "머신러닝", "랜덤포레스트", "로지스틱 회귀", "전처리", "PHM 2016", "R²", "AUC", "드레서"],
       updated: "2026-12-15"
+    },
+    {
+      id: "til-log",
+      area: "til",
+      title: "TIL: 오늘 알게 된 것",
+      short: "TIL",
+      category: "공부 기록",
+      summary: "날짜마다 새로 안 것과 헷갈렸던 것을 적는다. 최신 날짜가 위에 온다.",
+      tags: ["TIL", "복습", "헷갈렸던 것"],
+      updated: "2027-01-03"
     }
   ]
 };

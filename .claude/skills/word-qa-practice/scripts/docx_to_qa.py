@@ -137,7 +137,7 @@ def build(pid, name, groups, cards, tips):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Q&A %(title)s</title>
+<title>질문 노트 %(title)s</title>
 <meta name="description" content="%(title)s 질문과 답변. 질문만 보고 답해 본 뒤 눌러서 답을 확인하는 연습용 페이지">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -167,7 +167,7 @@ def build(pid, name, groups, cards, tips):
   <main id="top" class="content">
 
     <header class="cover">
-      <h1>Q&A: %(title)s</h1>
+      <h1>질문 노트: %(title)s</h1>
       <p class="meta">질문만 보고 먼저 말해 본 뒤, 질문을 눌러서 답변을 확인합니다. (%(count)d문항)</p>
       <p class="meta">출처: Word 파일 「반도체 정리노트」 (사용자 정리)</p>
       <div class="qa-tools">

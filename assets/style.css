@@ -370,3 +370,28 @@ details.note.qa[open] > summary > .q::before { content: "▾ "; }
 details.note.qa > summary > .qsub { display: block; padding-left: 1.3em; margin-top: .15em; }
 details.note.qa > summary:hover > .q { color: var(--blue); }
 details.note.qa .ans { margin-top: .7em; padding-top: .6em; border-top: 1px dashed var(--border); }
+
+/* Q&A 표시 단계 (assets/qa.js) */
+details.note.qa.qa-card > summary > .q { font-weight: 400; }
+.qa-card .qt.m1 { color: #1565d8; }
+.qa-card .qt.m2 { color: #d32f2f; }
+.qa-card .qt.m3 { background: #ffe566; }
+.qa-card .qt.m4, .qa-card .qt.m5 { background: #ff9d96; }
+.qa-card .qt.m5 { font-weight: 700; }
+:root[data-theme="dark"] .qa-card .qt.m1 { color: #6aa8ff; }
+:root[data-theme="dark"] .qa-card .qt.m2 { color: #ff7b72; }
+:root[data-theme="dark"] .qa-card .qt.m3 { background: #6b5a00; }
+:root[data-theme="dark"] .qa-card .qt.m4, :root[data-theme="dark"] .qa-card .qt.m5 { background: #7d2b27; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .qa-card .qt.m1 { color: #6aa8ff; }
+  :root:not([data-theme="light"]) .qa-card .qt.m2 { color: #ff7b72; }
+  :root:not([data-theme="light"]) .qa-card .qt.m3 { background: #6b5a00; }
+  :root:not([data-theme="light"]) .qa-card .qt.m4, :root:not([data-theme="light"]) .qa-card .qt.m5 { background: #7d2b27; }
+}
+.qa-marks { display: flex; gap: 14px; margin-top: 6px; }
+.qa-marks button { background: none; border: 0; padding: 4px; width: 52px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.qa-marks button:hover { background: var(--bg-soft); }
+.qa-marks svg { width: 40px; height: 32px; display: block; }
+.qa-marks button:active svg { transform: scale(.9); }
+.qa-marks .body { fill: var(--blue); stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; }
+.qa-marks .gloss { fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

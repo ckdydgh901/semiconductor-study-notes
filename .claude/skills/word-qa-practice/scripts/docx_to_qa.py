@@ -114,14 +114,21 @@ def tips_html(head):
             "".join("      <p>%s</p>\n" % esc(x) for x in tips) + "    </div>\n")
 
 
+def renumber(card_html, n):
+    """화면에 보이는 번호만 분류 안 순서(1, 2, 3…)로 바꾼다. id(#q3-1 등)는 Word 번호 그대로 둔다."""
+    out, q = re.subn(r'(<span class="q">(?:\[[^\]]*\]\s*)?Q)\d+(?:-\d+)?', r'\g<1>%d' % n, card_html, count=1)
+    assert q == 1, card_html[:120]
+    return re.sub(r'<p>A(?:\d+(?:-\d+)?)?(?=[.)])', '<p>A%d' % n, out)
+
+
 def build(pid, name, groups, cards, tips):
     """cards: {질문 번호: <details> HTML}"""
     body, count = [], 0
     for n, (sub, ids) in enumerate(groups, 1):
         body.append('    <section>\n      <h2 id="s%d">%d. %s</h2>\n' % (n, n, sub))
         for i in ids:
-            body.append(cards[i])
             count += 1
+            body.append(renumber(cards[i], count))
         body.append("    </section>\n\n")
     if not count:
         body.append('    <p class="meta">아직 문항이 없습니다.</p>\n')
